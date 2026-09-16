@@ -12,79 +12,168 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { RouterLink } from '@angular/router';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { whatsappHref } from '../../../contact/whatsapp';
 import { ActiveLanguage } from '../../../locale/active-language';
 import { isSectionEnteringViewport, SCROLL_REVEAL_IO } from '../../scroll-reveal';
+
+export type PricingTabId = 'web' | 'automation' | 'internal' | 'nfc';
 
 type PricingPlan = {
   id: string;
   featured: boolean;
+  customQuote: boolean;
   nameKey: string;
   amountKey: string;
   bodyKey: string;
+  waKey: string;
+  metaKey?: string;
   itemKeys: readonly string[];
 };
 
 @Component({
   selector: 'app-pricing-section',
   standalone: true,
-  imports: [RouterLink, TranslatePipe],
+  imports: [TranslatePipe],
   templateUrl: './pricing.html',
   styleUrl: './pricing.css',
 })
 export class PricingSectionComponent {
   protected readonly activeLang = inject(ActiveLanguage);
+  private readonly translate = inject(TranslateService);
   private readonly doc = inject(DOCUMENT);
   private readonly destroyRef = inject(DestroyRef);
   private readonly platformId = inject(PLATFORM_ID);
   private readonly ngZone = inject(NgZone);
 
   protected readonly visible = signal(false);
+  protected readonly tab = signal<PricingTabId>('web');
   private readonly sectionRef = viewChild<ElementRef<HTMLElement>>('pricingSection');
   private sectionIo: IntersectionObserver | null = null;
   private sectionFallbackScrollCleanup: (() => void) | null = null;
   private langEffectRef: EffectRef | null = null;
   private playStarted = false;
 
-  protected readonly plans: PricingPlan[] = [
-    {
-      id: 'landing',
-      featured: false,
-      nameKey: 'homePricing.plans.landing.name',
-      amountKey: 'homePricing.plans.landing.amount',
-      bodyKey: 'homePricing.plans.landing.body',
-      itemKeys: [
-        'homePricing.plans.landing.items.a',
-        'homePricing.plans.landing.items.b',
-        'homePricing.plans.landing.items.c',
-      ],
-    },
-    {
-      id: 'growth',
-      featured: true,
-      nameKey: 'homePricing.plans.growth.name',
-      amountKey: 'homePricing.plans.growth.amount',
-      bodyKey: 'homePricing.plans.growth.body',
-      itemKeys: [
-        'homePricing.plans.growth.items.a',
-        'homePricing.plans.growth.items.b',
-        'homePricing.plans.growth.items.c',
-      ],
-    },
-    {
-      id: 'custom',
-      featured: false,
-      nameKey: 'homePricing.plans.custom.name',
-      amountKey: 'homePricing.plans.custom.amount',
-      bodyKey: 'homePricing.plans.custom.body',
-      itemKeys: [
-        'homePricing.plans.custom.items.a',
-        'homePricing.plans.custom.items.b',
-        'homePricing.plans.custom.items.c',
-      ],
-    },
+  protected readonly tabs: { id: PricingTabId; labelKey: string }[] = [
+    { id: 'web', labelKey: 'homePricing.tabs.web' },
+    { id: 'automation', labelKey: 'homePricing.tabs.automation' },
+    { id: 'internal', labelKey: 'homePricing.tabs.internal' },
+    { id: 'nfc', labelKey: 'homePricing.tabs.nfc' },
   ];
+
+  protected readonly plansByTab: Record<PricingTabId, PricingPlan[]> = {
+    web: [
+      {
+        id: 'basic',
+        featured: false,
+        customQuote: false,
+        nameKey: 'homePricing.web.basic.name',
+        amountKey: 'homePricing.web.basic.amount',
+        bodyKey: 'homePricing.web.basic.body',
+        waKey: 'homePricing.web.basic.wa',
+        metaKey: 'homePricing.web.basic.meta',
+        itemKeys: [
+          'homePricing.web.basic.items.a',
+          'homePricing.web.basic.items.b',
+          'homePricing.web.basic.items.c',
+        ],
+      },
+      {
+        id: 'full',
+        featured: true,
+        customQuote: false,
+        nameKey: 'homePricing.web.full.name',
+        amountKey: 'homePricing.web.full.amount',
+        bodyKey: 'homePricing.web.full.body',
+        waKey: 'homePricing.web.full.wa',
+        metaKey: 'homePricing.web.full.meta',
+        itemKeys: [
+          'homePricing.web.full.items.a',
+          'homePricing.web.full.items.b',
+          'homePricing.web.full.items.c',
+        ],
+      },
+      {
+        id: 'store',
+        featured: false,
+        customQuote: false,
+        nameKey: 'homePricing.web.store.name',
+        amountKey: 'homePricing.web.store.amount',
+        bodyKey: 'homePricing.web.store.body',
+        waKey: 'homePricing.web.store.wa',
+        metaKey: 'homePricing.web.store.meta',
+        itemKeys: [
+          'homePricing.web.store.items.a',
+          'homePricing.web.store.items.b',
+          'homePricing.web.store.items.c',
+        ],
+      },
+      {
+        id: 'pay',
+        featured: false,
+        customQuote: false,
+        nameKey: 'homePricing.web.pay.name',
+        amountKey: 'homePricing.web.pay.amount',
+        bodyKey: 'homePricing.web.pay.body',
+        waKey: 'homePricing.web.pay.wa',
+        metaKey: 'homePricing.web.pay.meta',
+        itemKeys: [
+          'homePricing.web.pay.items.a',
+          'homePricing.web.pay.items.b',
+          'homePricing.web.pay.items.c',
+        ],
+      },
+    ],
+    automation: [
+      {
+        id: 'auto',
+        featured: true,
+        customQuote: true,
+        nameKey: 'homePricing.automation.card.name',
+        amountKey: 'homePricing.customAmount',
+        bodyKey: 'homePricing.automation.card.body',
+        waKey: 'homePricing.automation.card.wa',
+        itemKeys: [
+          'homePricing.automation.card.items.a',
+          'homePricing.automation.card.items.b',
+          'homePricing.automation.card.items.c',
+        ],
+      },
+    ],
+    internal: [
+      {
+        id: 'sys',
+        featured: true,
+        customQuote: true,
+        nameKey: 'homePricing.internal.card.name',
+        amountKey: 'homePricing.customAmount',
+        bodyKey: 'homePricing.internal.card.body',
+        waKey: 'homePricing.internal.card.wa',
+        itemKeys: [
+          'homePricing.internal.card.items.a',
+          'homePricing.internal.card.items.b',
+          'homePricing.internal.card.items.c',
+        ],
+      },
+    ],
+    nfc: [
+      {
+        id: 'chip',
+        featured: true,
+        customQuote: false,
+        nameKey: 'homePricing.nfc.card.name',
+        amountKey: 'homePricing.nfc.card.amount',
+        bodyKey: 'homePricing.nfc.card.body',
+        waKey: 'homePricing.nfc.card.wa',
+        metaKey: 'homePricing.nfc.card.meta',
+        itemKeys: [
+          'homePricing.nfc.card.items.a',
+          'homePricing.nfc.card.items.b',
+          'homePricing.nfc.card.items.c',
+        ],
+      },
+    ],
+  };
 
   constructor() {
     this.destroyRef.onDestroy(() => {
@@ -102,6 +191,23 @@ export class PricingSectionComponent {
         this.ngZone.run(() => queueMicrotask(() => this.setupObserver(0)));
       });
     });
+  }
+
+  protected plans(): PricingPlan[] {
+    return this.plansByTab[this.tab()];
+  }
+
+  protected selectTab(id: PricingTabId): void {
+    this.tab.set(id);
+  }
+
+  protected quoteHref(plan: PricingPlan): string {
+    this.activeLang.code();
+    return whatsappHref(this.translate.instant(plan.waKey));
+  }
+
+  protected noteKey(): string {
+    return `homePricing.notes.${this.tab()}`;
   }
 
   private disconnectObserver(): void {

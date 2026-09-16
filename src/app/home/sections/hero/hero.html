@@ -14,7 +14,13 @@
     </p>
 
     <div class="hero__actions">
-      <a class="hero__btn hero__btn--primary" href="#contact">{{ 'hero.cta.primary' | translate }}</a>
+      <a
+        class="hero__btn hero__btn--primary"
+        [href]="quoteHref"
+        target="_blank"
+        rel="noopener noreferrer"
+        >{{ 'hero.cta.primary' | translate }}</a
+      >
     </div>
   </div>
 </section>

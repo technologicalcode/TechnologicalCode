@@ -14,6 +14,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { whatsappHref } from '../../../contact/whatsapp';
 import { ActiveLanguage } from '../../../locale/active-language';
 import { isSectionEnteringViewport, SCROLL_REVEAL_IO, TYPEWRITER_TITLE_MS } from '../../scroll-reveal';
 const FALLBACK_TITLE_PARTS: TitlePart[] = [
@@ -43,6 +44,7 @@ type TitlePart = { text: string; accent?: boolean | string };
 export class ManifestoSectionComponent {
   private readonly translate = inject(TranslateService);
   protected readonly activeLang = inject(ActiveLanguage);
+  protected readonly quoteHref = whatsappHref();
   private readonly doc = inject(DOCUMENT);
   private readonly destroyRef = inject(DestroyRef);
   private readonly platformId = inject(PLATFORM_ID);

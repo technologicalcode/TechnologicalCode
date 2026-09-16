@@ -1,6 +1,7 @@
 import { isPlatformBrowser } from '@angular/common';
 import { Component, DestroyRef, effect, inject, PLATFORM_ID, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
+import { whatsappHref } from '../../../contact/whatsapp';
 import { ActiveLanguage } from '../../../locale/active-language';
 import { getHeroPhrases, type HeroPhraseOptionIndex } from '../../../i18n/translations';
 
@@ -14,6 +15,7 @@ type Phase = 'typing' | 'pause' | 'deleting';
 })
 export class HeroSectionComponent {
   protected readonly activeLang = inject(ActiveLanguage);
+  protected readonly quoteHref = whatsappHref();
 
   /**
    * 0 = natural · 1 = startup · 2 = tech.

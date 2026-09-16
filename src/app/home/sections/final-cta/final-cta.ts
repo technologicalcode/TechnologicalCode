@@ -1,7 +1,6 @@
 import { Component } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-
-const WHATSAPP_E164 = '51983446294';
+import { whatsappHref } from '../../../contact/whatsapp';
 
 @Component({
   selector: 'app-final-cta-section',
@@ -11,5 +10,5 @@ const WHATSAPP_E164 = '51983446294';
   styleUrl: './final-cta.css',
 })
 export class FinalCtaSectionComponent {
-  protected readonly whatsappHref = `https://wa.me/${WHATSAPP_E164}`;
+  protected readonly whatsappHref = whatsappHref();
 }

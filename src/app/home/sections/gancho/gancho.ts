@@ -15,15 +15,15 @@ import {
 import { ActiveLanguage } from '../../../locale/active-language';
 import { sectionIntersectsHeaderZone } from '../../../layout/header-zone-geometry';
 import { HeaderZoneService } from '../../../layout/header-zone.service';
-import { RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { whatsappHref } from '../../../contact/whatsapp';
 
 type HookTextPart = { text: string; accent?: boolean | string };
 
 @Component({
   selector: 'app-gancho-section',
   standalone: true,
-  imports: [RouterLink, TranslatePipe],
+  imports: [TranslatePipe],
   templateUrl: './gancho.html',
   styleUrl: './gancho.css',
 })
@@ -39,6 +39,8 @@ export class GanchoSectionComponent {
   private readonly ganchoSectionRef = viewChild<ElementRef<HTMLElement>>('ganchoSection');
   private headerZoneFallbackCleanup: (() => void) | null = null;
   private langEffectRef: EffectRef | null = null;
+
+  protected readonly quoteHref = whatsappHref();
 
   protected readonly textParts = computed(() => {
     this.activeLang.code();

@@ -211,40 +211,109 @@
   "homePricing": {
     "aria": "Nuestros precios",
     "title": "Precios",
-    "lead": "Rangos de partida. El alcance real se cotiza según tu proyecto.",
+    "lead": "Montos públicos de partida. El alcance se cierra por WhatsApp.",
     "from": "Desde",
     "featured": "Más pedido",
     "cta": "Cotizar",
-    "note": "Los sistemas a medida suelen ir de USD 7.000 a 18.000 y tardan de 2 a 5 meses. Chips NFC y extras se suman aparte.",
-    "plans": {
-      "landing": {
-        "name": "Presencia web",
-        "amount": "USD 500",
-        "body": "Landing o sitio corto para verse bien y convertir.",
+    "customAmount": "Cotización personalizada",
+    "tabsAria": "Categorías de precio",
+    "tabs": {
+      "web": "Páginas web",
+      "automation": "Automatización",
+      "internal": "Sistemas internos",
+      "nfc": "Chips NFC"
+    },
+    "notes": {
+      "web": "Los cambios menores del plan tienen tope mensual. Una sección nueva o un rediseño se cotiza aparte.",
+      "automation": "El precio sale después de ver el flujo. Escribimos y armamos el alcance juntos.",
+      "internal": "Un sistema con datos reales no es “una web más”: backups y seguridad van en la conversación.",
+      "nfc": "El precio base es por chip. Panel de gestión y volumen se definen al cotizar."
+    },
+    "web": {
+      "basic": {
+        "name": "Landing básica",
+        "amount": "S/400 – 600",
+        "meta": "Mantenimiento S/50 – 70/mes · hosting + hasta 2 cambios menores",
+        "wa": "Hola, quiero cotizar una Landing básica.",
+        "body": "Una página clara para convertir y verse bien.",
         "items": {
-          "a": "Página, WhatsApp y carga ligera",
-          "b": "Lista en días, no en meses",
-          "c": "Mantenimiento después de la entrega"
+          "a": "Hero, servicios y WhatsApp",
+          "b": "Carga ligera",
+          "c": "Hasta 2 cambios menores al mes"
         }
       },
-      "growth": {
-        "name": "Negocio digital",
-        "amount": "USD 2.500",
-        "body": "Web elaborada o mini-tienda con más flujo.",
+      "full": {
+        "name": "Landing elaborada",
+        "amount": "S/700 – 1.000",
+        "meta": "Mantenimiento S/100/mes · hosting + hasta 3 cambios + soporte prioritario",
+        "wa": "Hola, quiero cotizar una Landing elaborada.",
+        "body": "Más secciones, movimiento y un formulario que se siente premium.",
         "items": {
-          "a": "Catálogo, formularios o animaciones",
-          "b": "Pensada para vender, no solo mostrar",
-          "c": "Ajustes de alcance en la cotización"
+          "a": "Galería, testimonios y animación",
+          "b": "Soporte prioritario",
+          "c": "Hasta 3 cambios menores al mes"
         }
       },
-      "custom": {
-        "name": "A medida",
-        "amount": "USD 7.000",
-        "body": "Sistemas internos, automatización, CRM o IA.",
+      "store": {
+        "name": "Mini-tienda",
+        "amount": "S/1.200 – 1.500",
+        "meta": "Mantenimiento S/150/mes · hosting + catálogo + soporte",
+        "wa": "Hola, quiero cotizar una Mini-tienda con checkout por WhatsApp.",
+        "body": "Catálogo y pedido que se cierra por WhatsApp.",
         "items": {
-          "a": "Hecho a tu forma de trabajar",
-          "b": "Plazos típicos de 2 a 5 meses",
-          "c": "Precio final según complejidad"
+          "a": "Carrito y checkout por chat",
+          "b": "Actualización de catálogo",
+          "c": "Sin pasarela de pago"
+        }
+      },
+      "pay": {
+        "name": "Mini-tienda con pagos",
+        "amount": "S/1.800 – 2.500",
+        "meta": "Mantenimiento S/200/mes · igual + monitoreo de transacciones",
+        "wa": "Hola, quiero cotizar una Mini-tienda con pasarela de pago.",
+        "body": "La tienda, ahora con cobro real.",
+        "items": {
+          "a": "Pasarela de pago",
+          "b": "Monitoreo de transacciones",
+          "c": "Catálogo y soporte"
+        }
+      }
+    },
+    "automation": {
+      "card": {
+        "name": "Flujos a tu medida",
+        "wa": "Hola, quiero cotizar una automatización.",
+        "body": "De un formulario a un flujo con varias herramientas. El precio se define al ver el alcance.",
+        "items": {
+          "a": "Avisos a WhatsApp, email o Sheets",
+          "b": "Conexión entre las apps que ya usas",
+          "c": "Sin cifra pública: se cotiza en la llamada"
+        }
+      }
+    },
+    "internal": {
+      "card": {
+        "name": "Sistemas internos",
+        "wa": "Hola, quiero cotizar un sistema interno.",
+        "body": "Paneles, roles y un CRM si hace falta. Hecho a cómo ya trabaja tu equipo.",
+        "items": {
+          "a": "Una función o varios módulos",
+          "b": "Datos reales: backups y seguridad incluidos en el diseño",
+          "c": "Sin cifra pública: se cotiza en la llamada"
+        }
+      }
+    },
+    "nfc": {
+      "card": {
+        "name": "Chips NFC",
+        "amount": "S/25 por chip",
+        "meta": "Kit básico: un chip, un destino fijo",
+        "wa": "Hola, quiero cotizar chips NFC.",
+        "body": "Un toque y el cliente va al menú, a reseñas o a WhatsApp.",
+        "items": {
+          "a": "Sin app y sin QR gastado",
+          "b": "Chips extra del mismo negocio se cotizan por volumen",
+          "c": "Panel para cambiar el destino: lo vemos en la conversación"
         }
       }
     }

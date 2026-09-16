@@ -36,7 +36,9 @@
             [attr.alt]="'manifesto.imgAlt' | translate"
           />
         </div>
-        <a class="manifesto__cta" href="#contact">{{ 'manifesto.cta' | translate }}</a>
+        <a class="manifesto__cta" [href]="quoteHref" target="_blank" rel="noopener noreferrer">{{
+          'manifesto.cta' | translate
+        }}</a>
       </div>
       <p class="manifesto__body">
         @for (part of bodyParts(); track $index) {

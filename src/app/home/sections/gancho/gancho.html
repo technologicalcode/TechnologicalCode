@@ -5,6 +5,8 @@
         <span [class.gancho__accent]="isAccentPart(part)">{{ part.text }}</span>
       }
     </p>
-    <a class="gancho__button" routerLink="/cotiza">{{ 'hook.ctaQuote' | translate }}</a>
+    <a class="gancho__button" [href]="quoteHref" target="_blank" rel="noopener noreferrer">{{
+      'hook.ctaQuote' | translate
+    }}</a>
   </div>
 </section>
