@@ -224,7 +224,7 @@
       "nfc": "NFC chips"
     },
     "notes": {
-      "web": "Minor plan edits have a monthly cap. A new section or redesign is quoted separately.",
+      "web": "On basic and full landings, the first 2 months include free basic edits. A full redesign is quoted separately.",
       "automation": "The price comes after we see the flow. Message us and we’ll scope it together.",
       "internal": "A system with real data isn’t “just another site”: backups and security are part of the talk.",
       "nfc": "The public price is per chip. A management panel and volume pricing are quoted live."
@@ -233,25 +233,25 @@
       "basic": {
         "name": "Basic landing",
         "amount": "S/400 – 600",
-        "meta": "Maintenance S/50 – 70/mo · hosting + up to 2 small edits",
+        "meta": "Maintenance S/50 – 70/mo · hosting included",
         "wa": "Hi, I want a quote for a basic landing.",
         "body": "One clear page built to look sharp and convert.",
         "items": {
           "a": "Hero, services, and WhatsApp",
           "b": "Light and fast",
-          "c": "Up to 2 small edits a month"
+          "c": "First 2 months: basic or minimal edits free (add a section, swap images)"
         }
       },
       "full": {
         "name": "Full landing",
         "amount": "S/700 – 1,000",
-        "meta": "Maintenance S/100/mo · hosting + up to 3 edits + priority support",
+        "meta": "Maintenance S/100/mo · hosting + priority support",
         "wa": "Hi, I want a quote for a full landing.",
         "body": "More sections, motion, and a form that feels premium.",
         "items": {
           "a": "Gallery, quotes, and animation",
           "b": "Priority support",
-          "c": "Up to 3 small edits a month"
+          "c": "First 2 months: basic or minimal edits free (add a section, swap images)"
         }
       },
       "store": {

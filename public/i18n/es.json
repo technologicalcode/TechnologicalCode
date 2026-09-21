@@ -224,7 +224,7 @@
       "nfc": "Chips NFC"
     },
     "notes": {
-      "web": "Los cambios menores del plan tienen tope mensual. Una sección nueva o un rediseño se cotiza aparte.",
+      "web": "En landing básica y elaborada, los primeros 2 meses incluyen cambios básicos gratis. Un rediseño grande se cotiza aparte.",
       "automation": "El precio sale después de ver el flujo. Escribimos y armamos el alcance juntos.",
       "internal": "Un sistema con datos reales no es “una web más”: backups y seguridad van en la conversación.",
       "nfc": "El precio base es por chip. Panel de gestión y volumen se definen al cotizar."
@@ -233,25 +233,25 @@
       "basic": {
         "name": "Landing básica",
         "amount": "S/400 – 600",
-        "meta": "Mantenimiento S/50 – 70/mes · hosting + hasta 2 cambios menores",
+        "meta": "Mantenimiento S/50 – 70/mes · hosting incluido",
         "wa": "Hola, quiero cotizar una Landing básica.",
         "body": "Una página clara para convertir y verse bien.",
         "items": {
           "a": "Hero, servicios y WhatsApp",
           "b": "Carga ligera",
-          "c": "Hasta 2 cambios menores al mes"
+          "c": "Los primeros 2 meses: cambios básicos o mínimos gratis (agregar sección, cambiar imágenes)"
         }
       },
       "full": {
         "name": "Landing elaborada",
         "amount": "S/700 – 1.000",
-        "meta": "Mantenimiento S/100/mes · hosting + hasta 3 cambios + soporte prioritario",
+        "meta": "Mantenimiento S/100/mes · hosting + soporte prioritario",
         "wa": "Hola, quiero cotizar una Landing elaborada.",
         "body": "Más secciones, movimiento y un formulario que se siente premium.",
         "items": {
           "a": "Galería, testimonios y animación",
           "b": "Soporte prioritario",
-          "c": "Hasta 3 cambios menores al mes"
+          "c": "Los primeros 2 meses: cambios básicos o mínimos gratis (agregar sección, cambiar imágenes)"
         }
       },
       "store": {
