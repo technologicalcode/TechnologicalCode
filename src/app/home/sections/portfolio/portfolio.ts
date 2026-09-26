@@ -17,7 +17,9 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { ActiveLanguage } from '../../../locale/active-language';
 import { sectionIntersectsHeaderZone } from '../../../layout/header-zone-geometry';
 import { HeaderZoneService } from '../../../layout/header-zone.service';
-import { isSectionEnteringViewport, SCROLL_REVEAL_IO, TYPEWRITER_MS } from '../../scroll-reveal';
+import { HomeFlow } from '../../home-flow';
+import { MotionSync } from '../../motion-sync';
+import { isSectionEnteringViewport, SCROLL_REVEAL_IO, shouldSnapReveal, TYPEWRITER_MS } from '../../scroll-reveal';
 
 const LIFT_PX = 14;
 
@@ -39,6 +41,9 @@ export class PortfolioSectionComponent {
   private readonly platformId = inject(PLATFORM_ID);
   private readonly ngZone = inject(NgZone);
   private readonly headerZone = inject(HeaderZoneService);
+  private readonly flow = inject(HomeFlow);
+  private readonly motion = inject(MotionSync);
+  protected readonly contentReady = signal(false);
 
   protected readonly typingProgress = signal(0);
   protected readonly leftBodySegments = signal<{ text: string; accent: boolean }[]>([]);
@@ -61,12 +66,8 @@ export class PortfolioSectionComponent {
   private playStarted = false;
   private typingRafId: ReturnType<typeof requestAnimationFrame> | null = null;
 
-  /** Bloque estático (texto + collage): visible solo cuando el autoescrito terminó. */
-  protected readonly staticContentVisible = computed(() => {
-    this.typingProgress();
-    this.activeLang.code();
-    return this.typingProgress() >= 1;
-  });
+  /** Bloque estático: no espera al typewriter. */
+  protected readonly staticContentVisible = computed(() => this.contentReady());
 
   protected readonly caretPhase = computed(() => {
     this.typingProgress();
@@ -96,6 +97,7 @@ export class PortfolioSectionComponent {
       this.disconnectPortfolioHeaderZoneObserver();
       this.headerZone.inPortfolioSection.set(false);
       this.cancelTypingAnimation();
+      this.motion.release('portfolio');
       if (this.langEffectRef) {
         this.langEffectRef.destroy();
         this.langEffectRef = null;
@@ -110,6 +112,7 @@ export class PortfolioSectionComponent {
       this.langEffectRef = effect(() => {
         this.activeLang.code();
         this.cancelTypingAnimation();
+        this.motion.release('portfolio');
         this.playStarted = false;
         this.resetVisualState();
         this.ngZone.run(() =>
@@ -118,6 +121,13 @@ export class PortfolioSectionComponent {
             this.setupPortfolioHeaderZoneObserver(0);
           }),
         );
+      });
+
+      effect(() => {
+        const owner = this.motion.owner();
+        if (this.playStarted && owner !== 'portfolio' && this.typingProgress() < 1) {
+          this.finishTypingNow();
+        }
       });
     });
   }
@@ -145,6 +155,9 @@ export class PortfolioSectionComponent {
     this.disconnectPortfolioHeaderZoneObserver();
 
     const apply = (intersecting: boolean): void => {
+      if (this.flow.enabled()) {
+        return;
+      }
       this.headerZone.inPortfolioSection.set(intersecting);
     };
     const win = this.doc.defaultView;
@@ -218,6 +231,9 @@ export class PortfolioSectionComponent {
             this.ngZone.run(() => this.onPortfolioSectionEntered());
             return;
           }
+          if (this.playStarted && this.typingProgress() < 1) {
+            this.ngZone.run(() => this.finishTypingNow());
+          }
         }
       },
       SCROLL_REVEAL_IO,
@@ -230,13 +246,27 @@ export class PortfolioSectionComponent {
       return;
     }
     this.playStarted = true;
-    this.disconnectSectionObserver();
+    this.contentReady.set(true);
 
-    if (typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const win = this.doc.defaultView;
+    const el = this.portfolioTypewriterRef()?.nativeElement;
+    const reduce =
+      typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const snap =
+      reduce || !win || !el || shouldSnapReveal(el.getBoundingClientRect(), win.innerHeight);
+
+    if (this.motion.claim('portfolio', snap) === 'snap') {
       this.applyTypingProgress(1);
       return;
     }
     this.startTypewriterTwoSeconds();
+  }
+
+  private finishTypingNow(): void {
+    this.cancelTypingAnimation();
+    this.motion.release('portfolio');
+    this.applyTypingProgress(1);
+    this.contentReady.set(true);
   }
 
   private cancelTypingAnimation(): void {
@@ -254,6 +284,7 @@ export class PortfolioSectionComponent {
     this.rightLift.set(LIFT_PX);
     this.leftOpacity.set(0);
     this.rightOpacity.set(0);
+    this.contentReady.set(false);
   }
 
   private startTypewriterTwoSeconds(): void {
@@ -365,5 +396,9 @@ export class PortfolioSectionComponent {
 
     this.rightLift.set(0);
     this.rightOpacity.set(lenR === 0 ? 0 : 1);
+
+    if (p >= 1) {
+      this.motion.release('portfolio');
+    }
   }
 }

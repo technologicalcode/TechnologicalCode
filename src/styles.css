@@ -6,7 +6,7 @@
   --color-tc-bg: #f5f5f7;
   --color-tc-text: #0a0a0a;
   --color-tc-muted: #5c5c66;
-  --color-tc-surface: #ffffff;
+  --color-tc-surface: #f5f5f7;
   --color-tc-surface-2: #ebecef;
   --color-tc-card: #ececf0;
   --color-tc-border: #d8d8de;
@@ -22,40 +22,39 @@
   --color-tc-text: #0a0a0a;
   --color-tc-muted: #5c5c66;
   --color-tc-muted-2: #6b6b76;
-  --color-tc-surface: #ffffff;
+  --color-tc-surface: #f5f5f7;
   --color-tc-surface-2: #ebecef;
   --color-tc-card: #ececf0;
   --color-tc-border: #d8d8de;
   --color-tc-border-subtle: rgb(0 0 0 / 0.08);
-  --color-tc-header-bg: rgb(255 255 255 / 0.92);
-  --color-tc-header-border: rgb(0 0 0 / 0.08);
+  --color-tc-header-bg: transparent;
+  --color-tc-header-border: transparent;
   --color-tc-link: #45454f;
   --color-tc-link-hover: #0a0a0a;
   --color-tc-hero-lead: #5c5c66;
-  --color-tc-footer-bg: #ececee;
+  --color-tc-footer-bg: #f5f5f7;
   --color-tc-footer-text: #5a5a62;
   --color-tc-footer-heading: #0a0a0a;
   --color-tc-lang-bg: rgb(255 255 255 / 0.85);
   --color-tc-lang-border: rgb(0 0 0 / 0.12);
   --color-tc-lang-muted: #6b6b76;
   --color-tc-lang-active-fg: #0a0a0a;
-  --color-tc-keycomp-bg: #f0f1f3;
+  --color-tc-keycomp-bg: #f5f5f7;
   --color-tc-keycomp-wave-border: rgb(10 10 10 / 0.06);
   --color-tc-keycomp-dot: #e4e5e9;
   --color-tc-keycomp-dot-fg: #0a0a0a;
   --color-tc-keycomp-aside: #4a4a52;
-  --color-tc-portfolio-bg: #000000;
+  --color-tc-portfolio-bg: #f5f5f7;
   --color-tc-portfolio-media-bg: #d5d5db;
   --color-tc-portfolio-card-bg: rgb(255 255 255 / 0.88);
-  /* Texto legible sobre fondo negro */
-  --color-tc-portfolio-text-muted: #c4c4cc;
+  --color-tc-portfolio-text-muted: #5c5c66;
   --color-tc-portfolio-surface: #e4e4ea;
   --color-tc-portfolio-border: rgb(0 0 0 / 0.1);
-  --color-tc-portfolio-title: #f5f5f7;
-  --color-tc-manifesto-bg: #f2f2f5;
+  --color-tc-portfolio-title: #0a0a0a;
+  --color-tc-manifesto-bg: #f5f5f7;
   --color-tc-manifesto-text-muted: #5a5a62;
   --color-tc-manifesto-title-muted: #5a5a62;
-  --color-tc-final-bg: #ebebef;
+  --color-tc-final-bg: #f5f5f7;
   --color-tc-final-card: #f5f5f8;
   --color-tc-final-muted: #5a5a62;
   --color-tc-final-link: #0a0a0a;
@@ -66,17 +65,17 @@ html[data-theme='dark'] {
   --color-tc-text: #ffffff;
   --color-tc-muted: #9a9a9a;
   --color-tc-muted-2: #6b6b6b;
-  --color-tc-surface: #121212;
+  --color-tc-surface: #0a0a0a;
   --color-tc-surface-2: #1a1a1a;
   --color-tc-card: #1f1f1f;
   --color-tc-border: #2f2f2f;
   --color-tc-border-subtle: rgb(255 255 255 / 0.08);
-  --color-tc-header-bg: rgb(10 10 10 / 0.85);
-  --color-tc-header-border: rgb(47 47 47 / 0.6);
+  --color-tc-header-bg: transparent;
+  --color-tc-header-border: transparent;
   --color-tc-link: #cfcfcf;
   --color-tc-link-hover: #ffffff;
   --color-tc-hero-lead: #9a9a9a;
-  --color-tc-footer-bg: #0e0e0e;
+  --color-tc-footer-bg: #0a0a0a;
   --color-tc-footer-text: #adaaaa;
   --color-tc-footer-heading: #ffffff;
   --color-tc-lang-bg: rgb(18 18 18 / 0.6);
@@ -88,18 +87,17 @@ html[data-theme='dark'] {
   --color-tc-keycomp-dot: #1c1c1c;
   --color-tc-keycomp-dot-fg: #f5f5f5;
   --color-tc-keycomp-aside: #cfcfcf;
-  --color-tc-portfolio-bg: #ffffff;
+  --color-tc-portfolio-bg: #0a0a0a;
   --color-tc-portfolio-media-bg: #262626;
   --color-tc-portfolio-card-bg: rgb(38 38 38 / 0.6);
-  /* Texto legible sobre fondo blanco */
-  --color-tc-portfolio-text-muted: #5a5a62;
+  --color-tc-portfolio-text-muted: #9a9a9a;
   --color-tc-portfolio-surface: #1a1919;
   --color-tc-portfolio-border: rgb(73 72 71 / 0.2);
-  --color-tc-portfolio-title: #0a0a0a;
-  --color-tc-manifesto-bg: #000000;
+  --color-tc-portfolio-title: #ffffff;
+  --color-tc-manifesto-bg: #0a0a0a;
   --color-tc-manifesto-text-muted: #adaaaa;
   --color-tc-manifesto-title-muted: #adaaaa;
-  --color-tc-final-bg: #0e0e0e;
+  --color-tc-final-bg: #0a0a0a;
   --color-tc-final-card: #201f1f;
   --color-tc-final-muted: #adaaaa;
   --color-tc-final-link: #ffffff;
@@ -108,6 +106,20 @@ html[data-theme='dark'] {
 html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-bar-height) + 0.75rem);
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+html.tc-flow,
+html.tc-flow body {
+  height: 100%;
+  overflow: hidden;
 }
 
 body {
@@ -116,6 +128,14 @@ body {
   background-color: var(--color-tc-bg);
   color: var(--color-tc-text);
   -webkit-font-smoothing: antialiased;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 /* Demo Vértice: no heredar el fondo/tema del sitio mientras está abierta */
@@ -123,57 +143,6 @@ html.lpc-demo,
 html.lpc-demo body {
   background-color: #f3eee6;
   color: #161310;
-}
-
-/* Header sobre #portfolio: sólido negro (light) / blanco (dark); estilos globales por presupuesto del CSS del header */
-html[data-theme='light'] app-header .header.header--portfolio-zone {
-  border-bottom-color: rgb(255 255 255 / 0.12);
-  background: #000000;
-  box-shadow: none;
-  --color-tc-lang-border: rgb(255 255 255 / 0.22);
-  --color-tc-lang-bg: rgb(255 255 255 / 0.1);
-  --color-tc-lang-muted: #c4c4cc;
-  --color-tc-lang-active-fg: #0a0a0a;
-}
-
-html[data-theme='light'] app-header .header.header--portfolio-zone .header__brand {
-  color: #f5f5f7;
-}
-
-html[data-theme='light'] app-header .header.header--portfolio-zone .header__theme {
-  color: #e8e8e8;
-  border-color: rgb(255 255 255 / 0.28);
-  background: rgb(255 255 255 / 0.08);
-}
-
-html[data-theme='light'] app-header .header.header--portfolio-zone .header__theme:hover {
-  color: #ffffff;
-  border-color: rgb(255 255 255 / 0.45);
-}
-
-html[data-theme='dark'] app-header .header.header--portfolio-zone {
-  border-bottom-color: rgb(0 0 0 / 0.08);
-  background: #ffffff;
-  box-shadow: 0 4px 20px rgb(0 0 0 / 0.08);
-  --color-tc-lang-border: rgb(0 0 0 / 0.12);
-  --color-tc-lang-bg: rgb(0 0 0 / 0.05);
-  --color-tc-lang-muted: #6b6b76;
-  --color-tc-lang-active-fg: #0a0a0a;
-}
-
-html[data-theme='dark'] app-header .header.header--portfolio-zone .header__brand {
-  color: #0a0a0a;
-}
-
-html[data-theme='dark'] app-header .header.header--portfolio-zone .header__theme {
-  color: #3a3a42;
-  border-color: rgb(0 0 0 / 0.14);
-  background: rgb(0 0 0 / 0.04);
-}
-
-html[data-theme='dark'] app-header .header.header--portfolio-zone .header__theme:hover {
-  color: #0a0a0a;
-  border-color: rgb(0 0 0 / 0.22);
 }
 
 /* Portfolio: bloque estático tras autoescrito (presupuesto CSS del componente) */

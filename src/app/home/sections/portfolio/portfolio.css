@@ -1,8 +1,12 @@
 .portfolio {
   position: relative;
   min-width: min(100%, 80rem);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  min-height: 100dvh;
   overflow-x: hidden;
-  padding: clamp(3rem, 8vw, 5rem) clamp(1.5rem, 5vw, 2rem);
+  padding: calc(var(--header-bar-height) + 0.6rem) clamp(1rem, 3vw, 1.75rem) 0.75rem;
   background-color: var(--color-tc-portfolio-bg);
   color: var(--color-tc-portfolio-title);
   font-family:
@@ -35,7 +39,7 @@
 .portfolio__lead {
   margin: 0;
   max-width: min(100%, 52rem);
-  font-size: 3.75rem;
+  font-size: clamp(1.35rem, 3vw, 2rem);
   font-weight: 500;
   line-height: 1.2;
   letter-spacing: -0.03em;
@@ -51,7 +55,7 @@
 
 @media (max-width: 639px) {
   .portfolio__lead {
-    font-size: clamp(1.85rem, 8vw, 3.75rem);
+    font-size: clamp(1.2rem, 5.5vw, 1.7rem);
   }
 }
 
@@ -101,9 +105,9 @@
 
 .portfolio__showcase {
   display: grid;
-  margin-top: clamp(3rem, 8vw, 5.5rem);
+  margin-top: 0.85rem;
   align-items: center;
-  gap: clamp(2rem, 5vw, 3.5rem);
+  gap: 1rem;
   grid-template-columns: 1fr;
 }
 
@@ -192,7 +196,7 @@
 .portfolio__collage {
   display: grid;
   width: 100%;
-  min-height: min(22rem, 52vh);
+  min-height: min(16rem, 38vh);
   grid-template-columns: repeat(6, minmax(0, 1fr));
   grid-template-rows: repeat(5, minmax(0, 1fr));
   gap: 0.55rem;

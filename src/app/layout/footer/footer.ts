@@ -1,11 +1,12 @@
 import { Component, computed, inject } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
+import { BrandMarkComponent } from '../brand-mark/brand-mark';
 import { ThemeService } from '../../theme/theme.service';
 
 @Component({
   selector: 'app-footer',
   standalone: true,
-  imports: [TranslatePipe],
+  imports: [TranslatePipe, BrandMarkComponent],
   templateUrl: './footer.html',
   styleUrl: './footer.css',
 })

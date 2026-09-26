@@ -1,6 +1,11 @@
-<div class="presentation">
+<div class="presentation" [class.presentation--flow]="flow.enabled()">
+  <app-intro-splash />
   <app-header />
-  <main class="presentation__main">
+  <main
+    class="presentation__main"
+    [class.presentation__main--instant]="flow.instant()"
+    [style.transform]="flow.transform()"
+  >
     <app-hero-section />
     <app-key-competencies-section />
     <app-portfolio-section />
@@ -9,7 +14,9 @@
     <app-pricing-section />
     <app-home-projects-section />
     <app-gancho-section />
-    <app-final-cta-section />
+    <div class="presentation__end">
+      <app-final-cta-section />
+      <app-footer />
+    </div>
   </main>
-  <app-footer />
 </div>

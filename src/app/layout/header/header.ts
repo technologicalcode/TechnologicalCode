@@ -6,12 +6,16 @@ import {
   PLATFORM_ID,
   afterNextRender,
   computed,
+  effect,
   inject,
   signal,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
+import { BrandMarkComponent } from '../brand-mark/brand-mark';
 import { HeaderZoneService } from '../header-zone.service';
+import { HomeFlow } from '../../home/home-flow';
+import { IntroState } from '../../home/intro/intro-state';
 import { ThemeService } from '../../theme/theme.service';
 
 /** Píxeles de scroll antes de activar el fondo tipo cristal (estilo barra iOS). */
@@ -19,7 +23,7 @@ const HEADER_GLASS_SCROLL_PX = 10;
 
 @Component({
   selector: 'app-header',
-  imports: [RouterLink, TranslatePipe],
+  imports: [RouterLink, TranslatePipe, BrandMarkComponent],
   templateUrl: './header.html',
   styleUrl: './header.css',
 })
@@ -31,6 +35,9 @@ export class HeaderComponent {
 
   protected readonly theme = inject(ThemeService);
   protected readonly headerZone = inject(HeaderZoneService);
+  /** El nombre “TechCode” aterriza aquí cuando la intro se funde. */
+  protected readonly introDone = inject(IntroState).finished;
+  private readonly flow = inject(HomeFlow);
 
   /** `true` cuando el usuario ha hecho scroll: barra con blur y capa semitransparente. */
   protected readonly headerGlass = signal(false);
@@ -39,17 +46,19 @@ export class HeaderComponent {
     this.theme.theme() === 'dark' ? 'header.theme.light' : 'header.theme.dark',
   );
 
-  protected readonly headerLogoSrc = computed(() => {
-    const inInvertedZone = this.headerZone.inPortfolioSection() || this.headerZone.inGanchoSection();
-    const isDark = this.theme.theme() === 'dark';
-    if (inInvertedZone) {
-      return isDark ? 'image-logo/logo_negro_sin_fondo.png' : 'image-logo/logo_blanco_sin_fondo.png';
-    }
-    return isDark ? 'image-logo/logo_blanco_sin_fondo.png' : 'image-logo/logo_negro_sin_fondo.png';
-  });
+  protected readonly headerLogoSrc = computed(() =>
+    this.theme.theme() === 'dark'
+      ? 'image-logo/logo_blanco_sin_fondo.png'
+      : 'image-logo/logo_negro_sin_fondo.png',
+  );
 
   constructor() {
     afterNextRender(() => this.setupScrollGlass());
+    effect(() => {
+      if (this.flow.enabled()) {
+        this.headerGlass.set(this.flow.index() > 0);
+      }
+    });
   }
 
   protected toggleTheme(): void {
@@ -68,6 +77,9 @@ export class HeaderComponent {
     let ticking = false;
 
     const apply = (): void => {
+      if (this.flow.enabled()) {
+        return;
+      }
       const y = win.scrollY ?? this.doc.documentElement.scrollTop ?? 0;
       const next = y > HEADER_GLASS_SCROLL_PX;
       if (next !== this.headerGlass()) {

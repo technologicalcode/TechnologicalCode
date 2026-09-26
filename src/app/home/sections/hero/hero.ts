@@ -1,7 +1,21 @@
-import { isPlatformBrowser } from '@angular/common';
-import { Component, DestroyRef, effect, inject, PLATFORM_ID, signal } from '@angular/core';
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
+import {
+  afterNextRender,
+  Component,
+  DestroyRef,
+  effect,
+  ElementRef,
+  inject,
+  NgZone,
+  PLATFORM_ID,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
+import { BrandMarkComponent } from '../../../layout/brand-mark/brand-mark';
 import { whatsappHref } from '../../../contact/whatsapp';
+import { IntroState } from '../../intro/intro-state';
+import { MotionSync } from '../../motion-sync';
 import { ActiveLanguage } from '../../../locale/active-language';
 import { getHeroPhrases, type HeroPhraseOptionIndex } from '../../../i18n/translations';
 
@@ -9,13 +23,22 @@ type Phase = 'typing' | 'pause' | 'deleting';
 
 @Component({
   selector: 'app-hero-section',
-  imports: [TranslatePipe],
+  imports: [TranslatePipe, BrandMarkComponent],
   templateUrl: './hero.html',
   styleUrl: './hero.css',
 })
 export class HeroSectionComponent {
   protected readonly activeLang = inject(ActiveLanguage);
   protected readonly quoteHref = whatsappHref();
+
+  /** El hero entra escalonado justo cuando la cortina de la intro se funde. */
+  protected readonly introDone = inject(IntroState).finished;
+  private readonly motion = inject(MotionSync);
+  private readonly doc = inject(DOCUMENT);
+  private readonly ngZone = inject(NgZone);
+  private readonly heroRef = viewChild<ElementRef<HTMLElement>>('heroSection');
+  private readonly inView = signal(true);
+  private heroIo: IntersectionObserver | null = null;
 
   /**
    * 0 = natural · 1 = startup · 2 = tech.
@@ -34,34 +57,84 @@ export class HeroSectionComponent {
   constructor() {
     effect(() => {
       this.activeLang.code();
+      const ready = this.introDone();
+      const visible = this.inView();
+      const owner = this.motion.owner();
       if (!isPlatformBrowser(this.platformId)) {
         return;
       }
-      if (this.timer !== null) {
-        clearInterval(this.timer);
-        this.timer = null;
-      }
+      this.stopTimer();
       this.phraseIndex = 0;
       this.phase = 'typing';
       this.pauseTicks = 0;
 
-      const reduce =
-        typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (reduce) {
-        this.typedLine.set(this.getPhrases()[0] ?? '');
+      if (!ready) {
+        this.typedLine.set('');
         return;
       }
 
+      const reduce =
+        typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const first = this.getPhrases()[0] ?? '';
+
+      if (reduce) {
+        this.typedLine.set(first);
+        return;
+      }
+
+      if (!visible || (owner !== null && owner !== 'hero')) {
+        if (this.typedLine() === '') {
+          this.typedLine.set(first);
+        }
+        if (!visible) {
+          this.motion.release('hero');
+        }
+        return;
+      }
+
+      this.motion.claim('hero', false);
       this.typedLine.set('');
       this.timer = setInterval(() => this.step(), 40);
     });
 
+    afterNextRender(() => this.observeHero());
+
     this.destroyRef.onDestroy(() => {
-      if (this.timer !== null) {
-        clearInterval(this.timer);
-        this.timer = null;
-      }
+      this.stopTimer();
+      this.heroIo?.disconnect();
+      this.motion.release('hero');
     });
+  }
+
+  private observeHero(): void {
+    if (!isPlatformBrowser(this.platformId)) {
+      return;
+    }
+    const el = this.heroRef()?.nativeElement;
+    const win = this.doc.defaultView;
+    if (!el || !win || typeof IntersectionObserver === 'undefined') {
+      this.inView.set(true);
+      return;
+    }
+
+    this.heroIo = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) {
+          return;
+        }
+        this.ngZone.run(() => this.inView.set(entry.isIntersecting));
+      },
+      { threshold: 0.32 },
+    );
+    this.heroIo.observe(el);
+  }
+
+  private stopTimer(): void {
+    if (this.timer !== null) {
+      clearInterval(this.timer);
+      this.timer = null;
+    }
   }
 
   private getPhrases(): readonly string[] {

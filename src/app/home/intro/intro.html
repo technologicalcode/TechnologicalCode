@@ -1,0 +1,16 @@
+@if (visible()) {
+  <div class="intro" [class.intro--leaving]="leaving()" aria-hidden="true" (click)="skip()">
+    <img
+      class="intro__logo"
+      [class.intro__logo--on]="logoOn()"
+      src="image-logo/logo_blanco_sin_fondo.png"
+      alt=""
+      width="170"
+      height="170"
+      decoding="async"
+    />
+    <p class="intro__name" [class.intro__name--final]="finalOn()">
+      {{ text() }}<span class="intro__caret" [class.intro__caret--off]="!caretOn()"></span>
+    </p>
+  </div>
+}

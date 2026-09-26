@@ -1,10 +1,19 @@
 <header
   class="header"
+  [class.header--ready]="introDone()"
   [class.header--glass]="headerGlass()"
   [class.header--portfolio-zone]="headerZone.inPortfolioSection() || headerZone.inGanchoSection()"
 >
   <div class="header__inner">
-    <a routerLink="/" class="header__brand" [attr.aria-label]="'header.brandAria' | translate">
+    <a
+      routerLink="/"
+      class="header__brand"
+      [attr.aria-label]="'header.brandAria' | translate"
+      (mouseenter)="brand.enter()"
+      (mouseleave)="brand.leave()"
+      (focus)="brand.enter()"
+      (blur)="brand.leave()"
+    >
       <img
         class="header__logo"
         [src]="headerLogoSrc()"
@@ -12,7 +21,7 @@
         height="36"
         alt=""
       />
-      <span class="header__name">TechnologicalCode</span>
+      <app-brand-mark #brand class="header__name" [hoverSelf]="false" aria-hidden="true" />
     </a>
 
     <div class="header__actions">

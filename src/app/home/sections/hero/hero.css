@@ -1,18 +1,17 @@
 .hero {
   position: relative;
   display: flex;
-  /* Cubre el viewport menos el header: la fila de iconos no asoma al cargar */
-  min-height: calc(100dvh - var(--header-bar-height));
+  min-height: 100dvh;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 2.5rem 1.25rem 3rem;
+  padding: calc(var(--header-bar-height) + 2.5rem) 1.25rem 3rem;
   overflow: hidden;
 }
 
 @media (min-width: 768px) {
   .hero {
-    padding: 3rem 1.5rem 3.25rem;
+    padding: calc(var(--header-bar-height) + 3rem) 1.5rem 3.25rem;
   }
 }
 
@@ -29,6 +28,60 @@
     transparent 70%
   );
   filter: blur(40px);
+  opacity: 0;
+  transition: opacity 1.4s ease 0.2s;
+}
+
+.hero--ready .hero__glow {
+  opacity: 1;
+}
+
+/* Entrada escalonada: se dispara cuando la cortina de la intro se funde. */
+.hero__kicker,
+.hero__title,
+.hero__lead,
+.hero__actions {
+  opacity: 0;
+  transform: translate3d(0, 1.15rem, 0);
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero--ready .hero__kicker {
+  transition-delay: 0.04s;
+}
+
+.hero--ready .hero__title {
+  transition-delay: 0.18s;
+}
+
+.hero--ready .hero__lead {
+  transition-delay: 0.36s;
+}
+
+.hero--ready .hero__actions {
+  transition-delay: 0.52s;
+}
+
+.hero--ready .hero__kicker,
+.hero--ready .hero__title,
+.hero--ready .hero__lead,
+.hero--ready .hero__actions {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__glow,
+  .hero__kicker,
+  .hero__title,
+  .hero__lead,
+  .hero__actions {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 
 .hero__content {
@@ -37,6 +90,18 @@
   margin-inline: auto;
   max-width: 48rem;
   text-align: center;
+}
+
+.hero__kicker {
+  margin: 0 0 1.05rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, #7b61ff 0%, #00d1ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .hero__title {

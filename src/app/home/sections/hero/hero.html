@@ -1,7 +1,8 @@
-<section class="hero" aria-labelledby="hero-heading">
+<section #heroSection class="hero" [class.hero--ready]="introDone()" aria-labelledby="hero-heading">
   <div class="hero__glow" aria-hidden="true"></div>
 
   <div class="hero__content">
+    <app-brand-mark class="hero__kicker" aria-hidden="true" />
     <h1 id="hero-heading" class="hero__title">
       {{ 'hero.title.prefix' | translate }}
       <span class="hero__title-accent hero__title-accent--typed">

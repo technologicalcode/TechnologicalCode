@@ -3,10 +3,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: min(52vh, 28rem);
-  padding: clamp(5rem, 14vw, 11rem) clamp(1.25rem, 4vw, 2rem);
-  /* Mismo criterio que #portfolio: negro en tema claro, blanco en tema oscuro */
-  background-color: var(--color-tc-portfolio-bg);
+  min-height: 100dvh;
+  padding: calc(var(--header-bar-height) + 1.5rem) clamp(1.25rem, 4vw, 2rem) 1.5rem;
+  background-color: var(--color-tc-bg);
 }
 
 .gancho__inner {
@@ -18,6 +17,18 @@
   max-width: min(100%, 72rem);
 }
 
+.gancho__kicker {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, #7b61ff 0%, #00d1ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
 .gancho__text {
   margin: 0;
   font-size: clamp(1.85rem, 4.2vw, 3.15rem);
@@ -25,7 +36,7 @@
   line-height: 1.28;
   letter-spacing: -0.03em;
   text-align: center;
-  color: var(--color-tc-portfolio-title);
+  color: var(--color-tc-text);
 }
 
 .gancho__accent {

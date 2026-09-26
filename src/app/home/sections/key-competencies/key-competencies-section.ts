@@ -15,7 +15,9 @@ import {
 } from '@angular/core';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { ActiveLanguage } from '../../../locale/active-language';
-import { isSectionEnteringViewport, SCROLL_REVEAL_IO, TYPEWRITER_MS } from '../../scroll-reveal';
+import { HomeFlow } from '../../home-flow';
+import { MotionSync } from '../../motion-sync';
+import { isSectionEnteringViewport, SCROLL_REVEAL_IO, shouldSnapReveal, TYPEWRITER_MS } from '../../scroll-reveal';
 
 const LIFT_PX = 14;
 
@@ -40,6 +42,8 @@ export class KeyCompetenciesSectionComponent {
   private readonly destroyRef = inject(DestroyRef);
   private readonly platformId = inject(PLATFORM_ID);
   private readonly ngZone = inject(NgZone);
+  private readonly motion = inject(MotionSync);
+  private readonly flow = inject(HomeFlow);
 
   /** Progreso 0–1 de la animación temporal (caret y estilos) */
   protected readonly typingProgress = signal(0);
@@ -100,6 +104,7 @@ export class KeyCompetenciesSectionComponent {
       this.disconnectSectionObserver();
       this.disconnectCardsObserver();
       this.cancelTypingAnimation();
+      this.motion.release('kc');
       if (this.langEffectRef) {
         this.langEffectRef.destroy();
         this.langEffectRef = null;
@@ -114,6 +119,7 @@ export class KeyCompetenciesSectionComponent {
       this.langEffectRef = effect(() => {
         this.activeLang.code();
         this.cancelTypingAnimation();
+        this.motion.release('kc');
         this.playStarted = false;
         this.resetVisualState();
         this.ngZone.run(() => {
@@ -122,6 +128,13 @@ export class KeyCompetenciesSectionComponent {
             this.setupCardsReveal(0);
           });
         });
+      });
+
+      effect(() => {
+        const owner = this.motion.owner();
+        if (this.playStarted && owner !== 'kc' && this.typingProgress() < 1) {
+          this.finishTypingNow();
+        }
       });
     });
   }
@@ -179,6 +192,9 @@ export class KeyCompetenciesSectionComponent {
             this.ngZone.run(() => this.onKcSectionEntered());
             return;
           }
+          if (this.playStarted && this.typingProgress() < 1) {
+            this.ngZone.run(() => this.finishTypingNow());
+          }
         }
       },
       SCROLL_REVEAL_IO,
@@ -191,10 +207,21 @@ export class KeyCompetenciesSectionComponent {
       return;
     }
     this.playStarted = true;
-    this.disconnectSectionObserver();
 
-    if (typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const win = this.doc.defaultView;
+    const el = this.kcSectionRef()?.nativeElement;
+    const reduce =
+      typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const snap =
+      reduce ||
+      this.flow.enabled() ||
+      !win ||
+      !el ||
+      shouldSnapReveal(el.getBoundingClientRect(), win.innerHeight);
+
+    if (this.motion.claim('kc', snap) === 'snap') {
       this.applyTypingProgress(1);
+      this.cardsVisible.set(true);
       return;
     }
     this.startTypewriterTwoSeconds();
@@ -239,7 +266,7 @@ export class KeyCompetenciesSectionComponent {
   }
 
   private tryShowCardsAfterTyping(): void {
-    if (!this.typingComplete() || this.cardsVisible()) {
+    if (this.cardsVisible()) {
       return;
     }
     this.cardsVisible.set(true);
@@ -282,6 +309,13 @@ export class KeyCompetenciesSectionComponent {
     this.rightLift.set(LIFT_PX);
     this.leftOpacity.set(0);
     this.rightOpacity.set(0);
+  }
+
+  private finishTypingNow(): void {
+    this.cancelTypingAnimation();
+    this.motion.release('kc');
+    this.applyTypingProgress(1);
+    this.cardsVisible.set(true);
   }
 
   private startTypewriterTwoSeconds(): void {
@@ -395,6 +429,7 @@ export class KeyCompetenciesSectionComponent {
     this.rightOpacity.set(lenR === 0 ? 0 : 1);
 
     if (p >= 1) {
+      this.motion.release('kc');
       if (!this.typingComplete()) {
         this.typingComplete.set(true);
         if (typeof IntersectionObserver === 'undefined') {

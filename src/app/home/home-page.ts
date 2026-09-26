@@ -1,6 +1,9 @@
-import { Component } from '@angular/core';
+import { afterNextRender, Component, DestroyRef, effect, inject } from '@angular/core';
 import { FooterComponent } from '../layout/footer/footer';
 import { HeaderComponent } from '../layout/header/header';
+import { IntroSplashComponent } from './intro/intro';
+import { HomeFlow } from './home-flow';
+import { IntroState } from './intro/intro-state';
 import { HeroSectionComponent } from './sections/hero/hero';
 import { KeyCompetenciesSectionComponent } from './sections/key-competencies/key-competencies-section';
 import { FinalCtaSectionComponent } from './sections/final-cta/final-cta';
@@ -15,6 +18,7 @@ import { WhyUsSectionComponent } from './sections/why-us/why-us';
   selector: 'app-home-page',
   standalone: true,
   imports: [
+    IntroSplashComponent,
     HeaderComponent,
     HeroSectionComponent,
     KeyCompetenciesSectionComponent,
@@ -30,4 +34,19 @@ import { WhyUsSectionComponent } from './sections/why-us/why-us';
   templateUrl: './home-page.html',
   styleUrl: './home-page.css',
 })
-export class HomePage {}
+export class HomePage {
+  protected readonly flow = inject(HomeFlow);
+  private readonly intro = inject(IntroState);
+  private readonly destroyRef = inject(DestroyRef);
+
+  constructor() {
+    afterNextRender(() => this.flow.attach());
+    this.destroyRef.onDestroy(() => this.flow.detach());
+
+    effect(() => {
+      if (this.intro.finished()) {
+        this.flow.enable();
+      }
+    });
+  }
+}

@@ -1,5 +1,6 @@
 <section #ganchoSection class="gancho" id="hook" [attr.aria-label]="'hook.aria' | translate">
   <div class="gancho__inner">
+    <app-brand-mark class="gancho__kicker" aria-hidden="true" />
     <p class="gancho__text">
       @for (part of textParts(); track $index) {
         <span [class.gancho__accent]="isAccentPart(part)">{{ part.text }}</span>

@@ -16,7 +16,8 @@ import {
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { whatsappHref } from '../../../contact/whatsapp';
 import { ActiveLanguage } from '../../../locale/active-language';
-import { isSectionEnteringViewport, SCROLL_REVEAL_IO, TYPEWRITER_TITLE_MS } from '../../scroll-reveal';
+import { MotionSync } from '../../motion-sync';
+import { isSectionEnteringViewport, SCROLL_REVEAL_IO, shouldSnapReveal, TYPEWRITER_TITLE_MS } from '../../scroll-reveal';
 const FALLBACK_TITLE_PARTS: TitlePart[] = [
   { text: 'Deja que la ' },
   { text: 'IA', accent: true },
@@ -49,6 +50,8 @@ export class ManifestoSectionComponent {
   private readonly destroyRef = inject(DestroyRef);
   private readonly platformId = inject(PLATFORM_ID);
   private readonly ngZone = inject(NgZone);
+  private readonly motion = inject(MotionSync);
+  protected readonly contentReady = signal(false);
 
   protected readonly typingProgress = signal(0);
   protected readonly titleSegments = signal<{ text: string; accent: boolean }[]>([]);
@@ -70,12 +73,8 @@ export class ManifestoSectionComponent {
     return this.typingProgress() < 1;
   });
 
-  /** Imagen + texto + CTA: visible solo cuando el autoescrito del título terminó. */
-  protected readonly staticBlockVisible = computed(() => {
-    this.typingProgress();
-    this.activeLang.code();
-    return this.typingProgress() >= 1;
-  });
+  /** Imagen + texto + CTA: no esperan al typewriter; el usuario puede seguir. */
+  protected readonly staticBlockVisible = computed(() => this.contentReady());
 
   /** Texto lateral (rendimiento / IA resaltados); reacciona al idioma. */
   protected readonly bodyParts = computed(() => {
@@ -87,6 +86,7 @@ export class ManifestoSectionComponent {
     this.destroyRef.onDestroy(() => {
       this.disconnectSectionObserver();
       this.cancelTypingAnimation();
+      this.motion.release('manifesto');
       if (this.langEffectRef) {
         this.langEffectRef.destroy();
         this.langEffectRef = null;
@@ -98,9 +98,17 @@ export class ManifestoSectionComponent {
       this.langEffectRef = effect(() => {
         this.activeLang.code();
         this.cancelTypingAnimation();
+        this.motion.release('manifesto');
         this.playStarted = false;
         this.resetVisualState();
         this.ngZone.run(() => queueMicrotask(() => this.setupSectionEntryObserver(0)));
+      });
+
+      effect(() => {
+        const owner = this.motion.owner();
+        if (this.playStarted && owner !== 'manifesto' && this.typingProgress() < 1) {
+          this.finishTypingNow();
+        }
       });
     });
   }
@@ -159,6 +167,9 @@ export class ManifestoSectionComponent {
             this.ngZone.run(() => this.onManifestoEntered());
             return;
           }
+          if (this.playStarted && this.typingProgress() < 1) {
+            this.ngZone.run(() => this.finishTypingNow());
+          }
         }
       },
       SCROLL_REVEAL_IO,
@@ -171,13 +182,27 @@ export class ManifestoSectionComponent {
       return;
     }
     this.playStarted = true;
-    this.disconnectSectionObserver();
+    this.contentReady.set(true);
 
-    if (typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const win = this.doc.defaultView;
+    const el = this.manifestoTypewriterRef()?.nativeElement;
+    const reduce =
+      typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const snap =
+      reduce || !win || !el || shouldSnapReveal(el.getBoundingClientRect(), win.innerHeight);
+
+    if (this.motion.claim('manifesto', snap) === 'snap') {
       this.applyTypingProgress(1);
       return;
     }
     this.startTypewriter();
+  }
+
+  private finishTypingNow(): void {
+    this.cancelTypingAnimation();
+    this.motion.release('manifesto');
+    this.applyTypingProgress(1);
+    this.contentReady.set(true);
   }
 
   private cancelTypingAnimation(): void {
@@ -190,6 +215,7 @@ export class ManifestoSectionComponent {
   private resetVisualState(): void {
     this.typingProgress.set(0);
     this.titleSegments.set([]);
+    this.contentReady.set(false);
   }
 
   private startTypewriter(): void {
@@ -278,5 +304,8 @@ export class ManifestoSectionComponent {
     const n = Math.min(len, Math.floor(u));
 
     this.titleSegments.set(this.sliceTitleVisible(n));
+    if (p >= 1) {
+      this.motion.release('manifesto');
+    }
   }
 }

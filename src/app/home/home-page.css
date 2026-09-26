@@ -2,7 +2,6 @@
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  /* Espacio para el header `position: fixed` (sigue visible al hacer scroll) */
   padding-top: var(--header-bar-height);
   background-color: var(--color-tc-bg);
 }
@@ -13,5 +12,45 @@
   flex-direction: column;
 }
 
-/** Transición hero → competencias: franja de iconos en onda en la propia sección .kc */
+.presentation--flow {
+  padding-top: 0;
+  height: 100dvh;
+  overflow: hidden;
+}
 
+.presentation--flow .presentation__main {
+  flex: none;
+  height: 100%;
+  will-change: transform;
+  transition: transform 1.15s cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+
+.presentation--flow .presentation__main--instant {
+  transition: none;
+}
+
+.presentation--flow .presentation__main > * {
+  display: block;
+  box-sizing: border-box;
+  height: 100dvh;
+  min-height: 100dvh;
+  max-height: 100dvh;
+  background-color: var(--color-tc-bg);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.presentation--flow .presentation__main > *::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.presentation__end {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}

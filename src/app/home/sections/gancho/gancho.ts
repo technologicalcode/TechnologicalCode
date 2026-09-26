@@ -15,7 +15,9 @@ import {
 import { ActiveLanguage } from '../../../locale/active-language';
 import { sectionIntersectsHeaderZone } from '../../../layout/header-zone-geometry';
 import { HeaderZoneService } from '../../../layout/header-zone.service';
+import { HomeFlow } from '../../home-flow';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { BrandMarkComponent } from '../../../layout/brand-mark/brand-mark';
 import { whatsappHref } from '../../../contact/whatsapp';
 
 type HookTextPart = { text: string; accent?: boolean | string };
@@ -23,7 +25,7 @@ type HookTextPart = { text: string; accent?: boolean | string };
 @Component({
   selector: 'app-gancho-section',
   standalone: true,
-  imports: [TranslatePipe],
+  imports: [TranslatePipe, BrandMarkComponent],
   templateUrl: './gancho.html',
   styleUrl: './gancho.css',
 })
@@ -31,6 +33,7 @@ export class GanchoSectionComponent {
   private readonly translate = inject(TranslateService);
   protected readonly activeLang = inject(ActiveLanguage);
   private readonly headerZone = inject(HeaderZoneService);
+  private readonly flow = inject(HomeFlow);
   private readonly doc = inject(DOCUMENT);
   private readonly destroyRef = inject(DestroyRef);
   private readonly platformId = inject(PLATFORM_ID);
@@ -89,6 +92,9 @@ export class GanchoSectionComponent {
     this.disconnectGanchoHeaderZoneObserver();
 
     const apply = (intersecting: boolean): void => {
+      if (this.flow.enabled()) {
+        return;
+      }
       this.headerZone.inGanchoSection.set(intersecting);
     };
     const win = this.doc.defaultView;
