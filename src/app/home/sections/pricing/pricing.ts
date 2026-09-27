@@ -17,7 +17,7 @@ import { whatsappHref } from '../../../contact/whatsapp';
 import { ActiveLanguage } from '../../../locale/active-language';
 import { isSectionEnteringViewport, SCROLL_REVEAL_IO } from '../../scroll-reveal';
 
-export type PricingTabId = 'web' | 'automation' | 'internal' | 'nfc';
+export type PricingTabId = 'web' | 'automation' | 'internal' | 'nfc' | 'menu3d';
 
 type PricingPlan = {
   id: string;
@@ -59,6 +59,7 @@ export class PricingSectionComponent {
     { id: 'automation', labelKey: 'homePricing.tabs.automation' },
     { id: 'internal', labelKey: 'homePricing.tabs.internal' },
     { id: 'nfc', labelKey: 'homePricing.tabs.nfc' },
+    { id: 'menu3d', labelKey: 'homePricing.tabs.menu3d' },
   ];
 
   protected readonly plansByTab: Record<PricingTabId, PricingPlan[]> = {
@@ -170,6 +171,22 @@ export class PricingSectionComponent {
           'homePricing.nfc.card.items.a',
           'homePricing.nfc.card.items.b',
           'homePricing.nfc.card.items.c',
+        ],
+      },
+    ],
+    menu3d: [
+      {
+        id: 'menu',
+        featured: true,
+        customQuote: true,
+        nameKey: 'homePricing.menu3d.card.name',
+        amountKey: 'homePricing.customAmount',
+        bodyKey: 'homePricing.menu3d.card.body',
+        waKey: 'homePricing.menu3d.card.wa',
+        itemKeys: [
+          'homePricing.menu3d.card.items.a',
+          'homePricing.menu3d.card.items.b',
+          'homePricing.menu3d.card.items.c',
         ],
       },
     ],

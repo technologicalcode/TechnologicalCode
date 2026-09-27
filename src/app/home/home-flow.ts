@@ -5,6 +5,7 @@ import { HeaderZoneService } from '../layout/header-zone.service';
 export const HOME_SLIDES = [
   { id: 'hero', hash: '' },
   { id: 'services', hash: 'services' },
+  { id: 'menus-3d', hash: 'menus-3d' },
   { id: 'portfolio', hash: 'portfolio' },
   { id: 'process', hash: 'process' },
   { id: 'why', hash: 'why' },

@@ -1,0 +1,50 @@
+<section
+  class="m3d"
+  id="menus-3d"
+  [attr.aria-label]="'menu3d.aria' | translate"
+  aria-labelledby="menu-3d-heading"
+>
+  <div class="m3d__inner">
+    <p class="m3d__kicker">{{ 'menu3d.kicker' | translate }}</p>
+    <h2 id="menu-3d-heading" class="m3d__title">{{ 'menu3d.title' | translate }}</h2>
+    <p class="m3d__lead">{{ 'menu3d.lead' | translate }}</p>
+
+    <div class="m3d__stage">
+      <figure class="m3d__cell m3d__cell--light">
+        <model-viewer
+          class="m3d__viewer"
+          src="Meshy_AI_logo_black_3d.glb"
+          poster="image-logo/logo_negro_sin_fondo.png"
+          [attr.alt]="'menu3d.logo.black' | translate"
+          camera-controls
+          auto-rotate
+          rotation-per-second="18deg"
+          shadow-intensity="0.6"
+          exposure="1.05"
+          interaction-prompt="none"
+        ></model-viewer>
+        <figcaption class="m3d__cap">{{ 'menu3d.logo.black' | translate }}</figcaption>
+      </figure>
+
+      <figure class="m3d__cell m3d__cell--dark">
+        <model-viewer
+          class="m3d__viewer"
+          src="Meshy_AI_logo_white_3d.glb"
+          poster="image-logo/logo_blanco_sin_fondo.png"
+          [attr.alt]="'menu3d.logo.white' | translate"
+          camera-controls
+          auto-rotate
+          rotation-per-second="18deg"
+          shadow-intensity="0.35"
+          exposure="1.15"
+          interaction-prompt="none"
+        ></model-viewer>
+        <figcaption class="m3d__cap">{{ 'menu3d.logo.white' | translate }}</figcaption>
+      </figure>
+    </div>
+
+    <a class="m3d__cta" [href]="quoteHref" target="_blank" rel="noopener noreferrer">{{
+      'menu3d.cta' | translate
+    }}</a>
+  </div>
+</section>
