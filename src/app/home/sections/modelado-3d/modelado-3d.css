@@ -72,6 +72,11 @@
   }
 }
 
+.p3d__stage--single {
+  grid-template-columns: 1fr;
+  max-width: 28rem;
+}
+
 .p3d__cell {
   margin: 0;
   display: flex;
@@ -93,6 +98,39 @@
   .p3d__viewer {
     height: min(34vh, 16.5rem);
   }
+}
+
+.p3d__stage--single .p3d__viewer {
+  height: min(42vh, 22rem);
+}
+
+.p3d__pick {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+  width: 100%;
+  max-width: 28rem;
+}
+
+.p3d__pick-btn {
+  border: 1px solid var(--color-tc-keycomp-wave-border);
+  border-radius: 999px;
+  padding: 0.4rem 0.7rem;
+  background: var(--color-tc-keycomp-dot);
+  color: inherit;
+  font: inherit;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.p3d__pick-btn--on {
+  border-color: transparent;
+  color: #fff;
+  background: linear-gradient(135deg, #7b61ff 0%, #00d1ff 100%);
 }
 
 .p3d__cell--dark .p3d__viewer {

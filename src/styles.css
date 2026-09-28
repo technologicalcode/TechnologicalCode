@@ -120,6 +120,7 @@ html.tc-flow,
 html.tc-flow body {
   height: 100%;
   overflow: hidden;
+  overscroll-behavior: none;
 }
 
 body {

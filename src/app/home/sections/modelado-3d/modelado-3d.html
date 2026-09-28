@@ -9,83 +9,49 @@
     <h2 id="modelado-3d-heading" class="p3d__title">{{ 'modelado3d.title' | translate }}</h2>
     <p class="p3d__lead">{{ 'modelado3d.lead' | translate }}</p>
 
-    <div class="p3d__stage">
-      <figure class="p3d__cell p3d__cell--light">
-        <model-viewer
-          class="p3d__viewer"
-          src="Meshy_AI_logo_black_3d.glb"
-          poster="image-logo/logo_negro_sin_fondo.png"
-          [attr.alt]="'modelado3d.items.logoBlack' | translate"
-          camera-orbit="90deg 80deg auto"
-          camera-controls
-          auto-rotate
-          ar
-          ar-modes="webxr scene-viewer quick-look"
-          ar-placement="floor"
-          rotation-per-second="18deg"
-          shadow-intensity="0.55"
-          exposure="1.05"
-          interaction-prompt="none"
-        ></model-viewer>
-        <figcaption class="p3d__cap">{{ 'modelado3d.items.logoBlack' | translate }}</figcaption>
-      </figure>
+    @if (live()) {
+      <div class="p3d__stage" [class.p3d__stage--single]="compact()">
+        @for (item of shown(); track item.src) {
+          <figure class="p3d__cell" [class.p3d__cell--dark]="item.tone === 'dark'">
+            <model-viewer
+              class="p3d__viewer"
+              [attr.src]="item.src"
+              [attr.poster]="item.poster ?? null"
+              [attr.alt]="item.labelKey | translate"
+              [attr.camera-orbit]="item.orbit ?? null"
+              loading="lazy"
+              camera-controls
+              auto-rotate
+              ar
+              ar-modes="webxr scene-viewer quick-look"
+              ar-placement="floor"
+              rotation-per-second="16deg"
+              [attr.shadow-intensity]="item.shadow"
+              [attr.exposure]="item.exposure"
+              interaction-prompt="none"
+            ></model-viewer>
+            <figcaption class="p3d__cap">{{ item.labelKey | translate }}</figcaption>
+          </figure>
+        }
+      </div>
 
-      <figure class="p3d__cell p3d__cell--dark">
-        <model-viewer
-          class="p3d__viewer"
-          src="Meshy_AI_logo_white_3d.glb"
-          poster="image-logo/logo_blanco_sin_fondo.png"
-          [attr.alt]="'modelado3d.items.logoWhite' | translate"
-          camera-orbit="90deg 80deg auto"
-          camera-controls
-          auto-rotate
-          ar
-          ar-modes="webxr scene-viewer quick-look"
-          ar-placement="floor"
-          rotation-per-second="18deg"
-          shadow-intensity="0.3"
-          exposure="1.15"
-          interaction-prompt="none"
-        ></model-viewer>
-        <figcaption class="p3d__cap">{{ 'modelado3d.items.logoWhite' | translate }}</figcaption>
-      </figure>
-
-      <figure class="p3d__cell p3d__cell--light">
-        <model-viewer
-          class="p3d__viewer"
-          src="polera_negra_3D.glb"
-          [attr.alt]="'modelado3d.items.polera' | translate"
-          camera-controls
-          auto-rotate
-          ar
-          ar-modes="webxr scene-viewer quick-look"
-          ar-placement="floor"
-          rotation-per-second="16deg"
-          shadow-intensity="0.65"
-          exposure="1.1"
-          interaction-prompt="none"
-        ></model-viewer>
-        <figcaption class="p3d__cap">{{ 'modelado3d.items.polera' | translate }}</figcaption>
-      </figure>
-
-      <figure class="p3d__cell p3d__cell--light">
-        <model-viewer
-          class="p3d__viewer"
-          src="gorra_negra_3D.glb"
-          [attr.alt]="'modelado3d.items.gorra' | translate"
-          camera-controls
-          auto-rotate
-          ar
-          ar-modes="webxr scene-viewer quick-look"
-          ar-placement="floor"
-          rotation-per-second="16deg"
-          shadow-intensity="0.65"
-          exposure="1.1"
-          interaction-prompt="none"
-        ></model-viewer>
-        <figcaption class="p3d__cap">{{ 'modelado3d.items.gorra' | translate }}</figcaption>
-      </figure>
-    </div>
+      @if (compact()) {
+        <div class="p3d__pick" role="tablist" [attr.aria-label]="'modelado3d.aria' | translate">
+          @for (item of models; track item.src; let i = $index) {
+            <button
+              type="button"
+              class="p3d__pick-btn"
+              role="tab"
+              [class.p3d__pick-btn--on]="i === index()"
+              [attr.aria-selected]="i === index()"
+              (click)="pick(i)"
+            >
+              {{ item.labelKey | translate }}
+            </button>
+          }
+        </div>
+      }
+    }
 
     <a class="p3d__cta" [href]="quoteHref" target="_blank" rel="noopener noreferrer">{{
       'modelado3d.cta' | translate

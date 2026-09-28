@@ -185,7 +185,7 @@ export class HomeFlow {
       }
       return;
     }
-    if (this.isFormTarget(event.target)) {
+    if (this.isFormTarget(event.target) || this.isModelTarget(event.target)) {
       return;
     }
     if (this.slideCanScroll(event.target, event.deltaY)) {
@@ -235,7 +235,7 @@ export class HomeFlow {
   }
 
   private handleTouchEnd(event: TouchEvent): void {
-    if (!this.enabled() || this.animating() || this.touchY === null) {
+    if (!this.enabled() || this.animating() || this.touchY === null || this.isModelTarget(event.target)) {
       this.touchY = null;
       return;
     }
@@ -270,6 +270,10 @@ export class HomeFlow {
     }
     event.preventDefault();
     this.go(i);
+  }
+
+  private isModelTarget(target: EventTarget | null): boolean {
+    return target instanceof Element && !!target.closest('model-viewer');
   }
 
   private isFormTarget(target: EventTarget | null): boolean {
