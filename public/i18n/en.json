@@ -61,6 +61,10 @@
       "menu3d": {
         "title": "3D menus",
         "body": "A 3D digital menu you can spin, zoom, and order from — no paper.\n\nFor restaurants and bars: it lives on the phone, and we quote it to fit."
+      },
+      "ropa3d": {
+        "title": "3D clothing",
+        "body": "Pieces the customer can spin and zoom on the site — as if they were holding them.\n\nFor clothing stores: a 3D catalog, quoted to fit."
       }
     }
   },
@@ -226,14 +230,16 @@
       "automation": "Automation",
       "internal": "Internal systems",
       "nfc": "NFC chips",
-      "menu3d": "3D menus"
+      "menu3d": "3D menus",
+      "ropa3d": "3D clothing"
     },
     "notes": {
       "web": "On basic and full landings, the first 2 months include free basic edits. A full redesign is quoted separately.",
       "automation": "The price comes after we see the flow. Message us and we’ll scope it together.",
       "internal": "A system with real data isn’t “just another site”: backups and security are part of the talk.",
       "nfc": "The public price is per chip. A management panel and volume pricing are quoted live.",
-      "menu3d": "Each 3D menu is quoted from dish count, style, and whether it lives on web, NFC, or both."
+      "menu3d": "Each 3D menu is quoted from dish count, style, and whether it lives on web, NFC, or both.",
+      "ropa3d": "Each 3D catalog is quoted from piece count, style, and whether it lives on web, NFC, or both."
     },
     "web": {
       "basic": {
@@ -331,6 +337,18 @@
         "items": {
           "a": "Logo and dishes in 3D, ready for web or NFC",
           "b": "Light and dark versions if you need them",
+          "c": "No public figure — quoted in the chat"
+        }
+      }
+    },
+    "ropa3d": {
+      "card": {
+        "name": "3D clothing",
+        "wa": "Hi, I want a quote for 3D clothing for my store.",
+        "body": "We model the pieces so shoppers can spin them on their phone. Price comes after count and style.",
+        "items": {
+          "a": "Tees, caps, and more, ready for the web",
+          "b": "Shoppers can spin and zoom each piece",
           "c": "No public figure — quoted in the chat"
         }
       }
@@ -465,12 +483,24 @@
     },
     "cta": "Get a 3D menu quote"
   },
+  "ropa3d": {
+    "aria": "3D clothing",
+    "kicker": "New service",
+    "title": "3D clothing",
+    "lead": "For clothing stores: the shopper spins the piece on their phone. Here, a tee and a cap — the same format we use for your catalog.",
+    "items": {
+      "polera": "Black tee",
+      "gorra": "Black cap"
+    },
+    "cta": "Get a 3D clothing quote"
+  },
   "footer": {
     "tagline": "Software engineering for businesses that want fast, solid, custom-built systems.",
     "sitemap": "Sitemap",
     "link": {
       "services": "Services",
       "menu3d": "3D menus",
+      "ropa3d": "3D clothing",
       "portfolio": "Portfolio",
       "projects": "Projects",
       "why": "Why choose us",

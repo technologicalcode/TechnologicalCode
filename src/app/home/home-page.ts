@@ -7,6 +7,7 @@ import { IntroState } from './intro/intro-state';
 import { HeroSectionComponent } from './sections/hero/hero';
 import { KeyCompetenciesSectionComponent } from './sections/key-competencies/key-competencies-section';
 import { Menu3dSectionComponent } from './sections/menu-3d/menu-3d';
+import { Ropa3dSectionComponent } from './sections/ropa-3d/ropa-3d';
 import { FinalCtaSectionComponent } from './sections/final-cta/final-cta';
 import { GanchoSectionComponent } from './sections/gancho/gancho';
 import { ManifestoSectionComponent } from './sections/manifesto/manifesto';
@@ -24,6 +25,7 @@ import { WhyUsSectionComponent } from './sections/why-us/why-us';
     HeroSectionComponent,
     KeyCompetenciesSectionComponent,
     Menu3dSectionComponent,
+    Ropa3dSectionComponent,
     PortfolioSectionComponent,
     ManifestoSectionComponent,
     WhyUsSectionComponent,

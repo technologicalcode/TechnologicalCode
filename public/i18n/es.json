@@ -61,6 +61,10 @@
       "menu3d": {
         "title": "Menús 3D",
         "body": "Carta digital en 3D para girar, acercar y pedir sin papel.\n\nIdeal para restaurantes y bares: se ve en el celular y se cotiza a tu medida."
+      },
+      "ropa3d": {
+        "title": "Ropa 3D",
+        "body": "Prendas que el cliente gira y acerca en la web, como si las tuviera en la mano.\n\nPara tiendas de ropa: catálogo en 3D, cotizado a tu medida."
       }
     }
   },
@@ -226,14 +230,16 @@
       "automation": "Automatización",
       "internal": "Sistemas internos",
       "nfc": "Chips NFC",
-      "menu3d": "Menús 3D"
+      "menu3d": "Menús 3D",
+      "ropa3d": "Ropa 3D"
     },
     "notes": {
       "web": "En landing básica y elaborada, los primeros 2 meses incluyen cambios básicos gratis. Un rediseño grande se cotiza aparte.",
       "automation": "El precio sale después de ver el flujo. Escribimos y armamos el alcance juntos.",
       "internal": "Un sistema con datos reales no es “una web más”: backups y seguridad van en la conversación.",
       "nfc": "El precio base es por chip. Panel de gestión y volumen se definen al cotizar.",
-      "menu3d": "Cada menú 3D se cotiza según platos, estilo y si va en web, NFC o ambos."
+      "menu3d": "Cada menú 3D se cotiza según platos, estilo y si va en web, NFC o ambos.",
+      "ropa3d": "Cada catálogo 3D se cotiza según prendas, estilo y si va en web, NFC o ambos."
     },
     "web": {
       "basic": {
@@ -331,6 +337,18 @@
         "items": {
           "a": "Logo y platos en 3D, listos para web o NFC",
           "b": "Versión clara y oscura si hace falta",
+          "c": "Sin cifra pública: se cotiza en la conversación"
+        }
+      }
+    },
+    "ropa3d": {
+      "card": {
+        "name": "Ropa en 3D",
+        "wa": "Hola, quiero cotizar ropa en 3D para mi tienda.",
+        "body": "Modelamos las prendas para que el cliente las gire en el celular. El precio sale al ver piezas y estilo.",
+        "items": {
+          "a": "Poleras, gorras y más, listas para la web",
+          "b": "El cliente gira y acerca cada prenda",
           "c": "Sin cifra pública: se cotiza en la conversación"
         }
       }
@@ -465,12 +483,24 @@
     },
     "cta": "Cotizar un menú 3D"
   },
+  "ropa3d": {
+    "aria": "Ropa en 3D",
+    "kicker": "Nuevo servicio",
+    "title": "Ropa en 3D",
+    "lead": "Para tiendas de ropa: el cliente gira la prenda en el celular. Aquí, una polera y una gorra — el mismo formato que usamos para tu catálogo.",
+    "items": {
+      "polera": "Polera negra",
+      "gorra": "Gorra negra"
+    },
+    "cta": "Cotizar ropa 3D"
+  },
   "footer": {
     "tagline": "Ingeniería de software para negocios que quieren sistemas rápidos, sólidos y a medida.",
     "sitemap": "Mapa del sitio",
     "link": {
       "services": "Servicios",
       "menu3d": "Menús 3D",
+      "ropa3d": "Ropa 3D",
       "portfolio": "Portafolio",
       "projects": "Proyectos",
       "why": "Por qué elegirnos",
