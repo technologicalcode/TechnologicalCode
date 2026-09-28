@@ -58,13 +58,9 @@
         "title": "Chips NFC",
         "body": "Un toque y el cliente va al menú, a las reseñas, a WhatsApp o a tu web.\n\nPara restaurantes, locales y eventos: sin app, sin filas y sin QR gastado."
       },
-      "menu3d": {
-        "title": "Menús 3D",
-        "body": "Carta digital en 3D para girar, acercar y pedir sin papel.\n\nIdeal para restaurantes y bares: se ve en el celular y se cotiza a tu medida."
-      },
-      "ropa3d": {
-        "title": "Ropa 3D",
-        "body": "Prendas que el cliente gira y acerca en la web, como si las tuviera en la mano.\n\nPara tiendas de ropa: catálogo en 3D, cotizado a tu medida."
+      "modelado3d": {
+        "title": "Modelado 3D",
+        "body": "Productos en 3D para girarlos en la web y verlos en realidad aumentada.\n\nMenús, ropa y lo que venda tu negocio: se cotiza a tu medida."
       }
     }
   },
@@ -230,16 +226,14 @@
       "automation": "Automatización",
       "internal": "Sistemas internos",
       "nfc": "Chips NFC",
-      "menu3d": "Menús 3D",
-      "ropa3d": "Ropa 3D"
+      "modelado3d": "Modelado 3D"
     },
     "notes": {
       "web": "En landing básica y elaborada, los primeros 2 meses incluyen cambios básicos gratis. Un rediseño grande se cotiza aparte.",
       "automation": "El precio sale después de ver el flujo. Escribimos y armamos el alcance juntos.",
       "internal": "Un sistema con datos reales no es “una web más”: backups y seguridad van en la conversación.",
       "nfc": "El precio base es por chip. Panel de gestión y volumen se definen al cotizar.",
-      "menu3d": "Cada menú 3D se cotiza según platos, estilo y si va en web, NFC o ambos.",
-      "ropa3d": "Cada catálogo 3D se cotiza según prendas, estilo y si va en web, NFC o ambos."
+      "modelado3d": "Cada pieza se cotiza según cantidad, estilo y si va en web, NFC o realidad aumentada."
     },
     "web": {
       "basic": {
@@ -329,26 +323,14 @@
         }
       }
     },
-    "menu3d": {
+    "modelado3d": {
       "card": {
-        "name": "Menú en 3D",
-        "wa": "Hola, quiero cotizar un menú en 3D.",
-        "body": "Modelamos la carta para que el cliente la gire en el celular. El precio sale al ver platos y estilo.",
+        "name": "Modelado 3D",
+        "wa": "Hola, quiero cotizar modelado 3D de productos.",
+        "body": "Modelamos el producto para girarlo en el celular y verlo en realidad aumentada. El precio sale al ver piezas y estilo.",
         "items": {
-          "a": "Logo y platos en 3D, listos para web o NFC",
-          "b": "Versión clara y oscura si hace falta",
-          "c": "Sin cifra pública: se cotiza en la conversación"
-        }
-      }
-    },
-    "ropa3d": {
-      "card": {
-        "name": "Ropa en 3D",
-        "wa": "Hola, quiero cotizar ropa en 3D para mi tienda.",
-        "body": "Modelamos las prendas para que el cliente las gire en el celular. El precio sale al ver piezas y estilo.",
-        "items": {
-          "a": "Poleras, gorras y más, listas para la web",
-          "b": "El cliente gira y acerca cada prenda",
+          "a": "Menús, ropa y otros productos en 3D",
+          "b": "Se gira en la web y se ve en realidad aumentada",
           "c": "Sin cifra pública: se cotiza en la conversación"
         }
       }
@@ -472,35 +454,25 @@
     "lead": "En minutos vemos alcance, plazos y el siguiente paso. Escríbenos por WhatsApp.",
     "whatsapp": "Hablar por WhatsApp"
   },
-  "menu3d": {
-    "aria": "Menús en 3D",
+  "modelado3d": {
+    "aria": "Modelado 3D de productos",
     "kicker": "Nuevo servicio",
-    "title": "Menús en 3D",
-    "lead": "Modelamos la carta para que se gire en el celular. Aquí, nuestro logo en negro y en blanco: el mismo formato que usamos para tus platos.",
-    "logo": {
-      "black": "Logo oscuro",
-      "white": "Logo claro"
-    },
-    "cta": "Cotizar un menú 3D"
-  },
-  "ropa3d": {
-    "aria": "Ropa en 3D",
-    "kicker": "Nuevo servicio",
-    "title": "Ropa en 3D",
-    "lead": "Para tiendas de ropa: el cliente gira la prenda en el celular. Aquí, una polera y una gorra — el mismo formato que usamos para tu catálogo.",
+    "title": "Modelado 3D",
+    "lead": "Productos para girar en el celular y ver en realidad aumentada. Logos, polera y gorra: el mismo formato para tu catálogo.",
     "items": {
+      "logoBlack": "Logo oscuro",
+      "logoWhite": "Logo claro",
       "polera": "Polera negra",
       "gorra": "Gorra negra"
     },
-    "cta": "Cotizar ropa 3D"
+    "cta": "Cotizar modelado 3D"
   },
   "footer": {
     "tagline": "Ingeniería de software para negocios que quieren sistemas rápidos, sólidos y a medida.",
     "sitemap": "Mapa del sitio",
     "link": {
       "services": "Servicios",
-      "menu3d": "Menús 3D",
-      "ropa3d": "Ropa 3D",
+      "modelado3d": "Modelado 3D",
       "portfolio": "Portafolio",
       "projects": "Proyectos",
       "why": "Por qué elegirnos",

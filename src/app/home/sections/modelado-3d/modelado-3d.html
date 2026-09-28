@@ -1,0 +1,94 @@
+<section
+  class="p3d"
+  id="modelado-3d"
+  [attr.aria-label]="'modelado3d.aria' | translate"
+  aria-labelledby="modelado-3d-heading"
+>
+  <div class="p3d__inner">
+    <p class="p3d__kicker">{{ 'modelado3d.kicker' | translate }}</p>
+    <h2 id="modelado-3d-heading" class="p3d__title">{{ 'modelado3d.title' | translate }}</h2>
+    <p class="p3d__lead">{{ 'modelado3d.lead' | translate }}</p>
+
+    <div class="p3d__stage">
+      <figure class="p3d__cell p3d__cell--light">
+        <model-viewer
+          class="p3d__viewer"
+          src="Meshy_AI_logo_black_3d.glb"
+          poster="image-logo/logo_negro_sin_fondo.png"
+          [attr.alt]="'modelado3d.items.logoBlack' | translate"
+          camera-orbit="90deg 80deg auto"
+          camera-controls
+          auto-rotate
+          ar
+          ar-modes="webxr scene-viewer quick-look"
+          ar-placement="floor"
+          rotation-per-second="18deg"
+          shadow-intensity="0.55"
+          exposure="1.05"
+          interaction-prompt="none"
+        ></model-viewer>
+        <figcaption class="p3d__cap">{{ 'modelado3d.items.logoBlack' | translate }}</figcaption>
+      </figure>
+
+      <figure class="p3d__cell p3d__cell--dark">
+        <model-viewer
+          class="p3d__viewer"
+          src="Meshy_AI_logo_white_3d.glb"
+          poster="image-logo/logo_blanco_sin_fondo.png"
+          [attr.alt]="'modelado3d.items.logoWhite' | translate"
+          camera-orbit="90deg 80deg auto"
+          camera-controls
+          auto-rotate
+          ar
+          ar-modes="webxr scene-viewer quick-look"
+          ar-placement="floor"
+          rotation-per-second="18deg"
+          shadow-intensity="0.3"
+          exposure="1.15"
+          interaction-prompt="none"
+        ></model-viewer>
+        <figcaption class="p3d__cap">{{ 'modelado3d.items.logoWhite' | translate }}</figcaption>
+      </figure>
+
+      <figure class="p3d__cell p3d__cell--light">
+        <model-viewer
+          class="p3d__viewer"
+          src="polera_negra_3D.glb"
+          [attr.alt]="'modelado3d.items.polera' | translate"
+          camera-controls
+          auto-rotate
+          ar
+          ar-modes="webxr scene-viewer quick-look"
+          ar-placement="floor"
+          rotation-per-second="16deg"
+          shadow-intensity="0.65"
+          exposure="1.1"
+          interaction-prompt="none"
+        ></model-viewer>
+        <figcaption class="p3d__cap">{{ 'modelado3d.items.polera' | translate }}</figcaption>
+      </figure>
+
+      <figure class="p3d__cell p3d__cell--light">
+        <model-viewer
+          class="p3d__viewer"
+          src="gorra_negra_3D.glb"
+          [attr.alt]="'modelado3d.items.gorra' | translate"
+          camera-controls
+          auto-rotate
+          ar
+          ar-modes="webxr scene-viewer quick-look"
+          ar-placement="floor"
+          rotation-per-second="16deg"
+          shadow-intensity="0.65"
+          exposure="1.1"
+          interaction-prompt="none"
+        ></model-viewer>
+        <figcaption class="p3d__cap">{{ 'modelado3d.items.gorra' | translate }}</figcaption>
+      </figure>
+    </div>
+
+    <a class="p3d__cta" [href]="quoteHref" target="_blank" rel="noopener noreferrer">{{
+      'modelado3d.cta' | translate
+    }}</a>
+  </div>
+</section>

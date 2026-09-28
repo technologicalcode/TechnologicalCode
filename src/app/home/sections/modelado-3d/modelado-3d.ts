@@ -4,17 +4,17 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { whatsappHref } from '../../../contact/whatsapp';
 
 @Component({
-  selector: 'app-menu-3d-section',
+  selector: 'app-modelado-3d-section',
   standalone: true,
   imports: [TranslatePipe],
-  templateUrl: './menu-3d.html',
-  styleUrl: './menu-3d.css',
+  templateUrl: './modelado-3d.html',
+  styleUrl: './modelado-3d.css',
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
-export class Menu3dSectionComponent {
+export class Modelado3dSectionComponent {
   private readonly platformId = inject(PLATFORM_ID);
   protected readonly quoteHref = whatsappHref(
-    'Hola, quiero cotizar un menú en 3D con TechnologicalCode.',
+    'Hola, quiero cotizar modelado 3D de productos con TechnologicalCode.',
   );
 
   constructor() {
