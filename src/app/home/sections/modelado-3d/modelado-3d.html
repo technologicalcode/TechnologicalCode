@@ -10,6 +10,7 @@
     <p class="p3d__lead">{{ 'modelado3d.lead' | translate }}</p>
 
     @if (live()) {
+      @if (shownReady()) {
       <div class="p3d__stage" [class.p3d__stage--single]="compact()">
         @for (item of shown(); track item.src) {
           <figure class="p3d__cell" [class.p3d__cell--dark]="item.tone === 'dark'">
@@ -34,6 +35,9 @@
           </figure>
         }
       </div>
+      } @else {
+        <div class="p3d__hold" [class.p3d__hold--single]="compact()" aria-hidden="true"></div>
+      }
 
       @if (compact()) {
         <div class="p3d__pick" role="tablist" [attr.aria-label]="'modelado3d.aria' | translate">

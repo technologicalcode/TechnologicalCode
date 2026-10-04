@@ -5,6 +5,7 @@ import {
   DestroyRef,
   PLATFORM_ID,
   computed,
+  effect,
   inject,
   signal,
 } from '@angular/core';
@@ -42,6 +43,12 @@ export class Modelado3dSectionComponent {
   /** En móvil un solo visor: cuatro WebGL a la vez tumban la pestaña y recargan la página. */
   protected readonly compact = signal(true);
   protected readonly index = signal(0);
+  /** Se apaga un instante al cambiar de modelo para poder soltar el anterior. */
+  protected readonly shownReady = signal(true);
+
+  private swapTimer: ReturnType<typeof setTimeout> | null = null;
+  private sweepTimer: ReturnType<typeof setInterval> | null = null;
+  private loaderApi: Promise<ModelCache> | null = null;
 
   protected readonly models: readonly ProductModel[] = [
     {
@@ -94,7 +101,7 @@ export class Modelado3dSectionComponent {
     if (!isPlatformBrowser(this.platformId)) {
       return;
     }
-    void import('@google/model-viewer');
+    void this.modelCache();
 
     const narrow = matchMedia('(max-width: 1099px)');
     const coarse = matchMedia('(pointer: coarse)');
@@ -102,13 +109,86 @@ export class Modelado3dSectionComponent {
     sync();
     narrow.addEventListener('change', sync);
     coarse.addEventListener('change', sync);
+    this.sweepTimer = setInterval(() => {
+      if (this.compact() && this.live()) {
+        void this.purge(false);
+      }
+    }, 15_000);
+
+    effect(() => {
+      const onSlide = this.live();
+      if (onSlide) {
+        return;
+      }
+      queueMicrotask(() => void this.purge(true));
+    });
+
     this.destroyRef.onDestroy(() => {
       narrow.removeEventListener('change', sync);
       coarse.removeEventListener('change', sync);
+      if (this.swapTimer !== null) {
+        clearTimeout(this.swapTimer);
+      }
+      if (this.sweepTimer !== null) {
+        clearInterval(this.sweepTimer);
+      }
+      void this.purge(true);
     });
   }
 
   protected pick(next: number): void {
+    if (next === this.index()) {
+      return;
+    }
     this.index.set(next);
+    if (!this.compact()) {
+      return;
+    }
+    this.shownReady.set(false);
+    if (this.swapTimer !== null) {
+      clearTimeout(this.swapTimer);
+    }
+    this.swapTimer = setTimeout(() => {
+      void this.purge(true).finally(() => this.shownReady.set(true));
+    }, 120);
+  }
+
+  /** Suelta geometría y texturas que model-viewer deja en memoria. */
+  private async purge(all: boolean): Promise<void> {
+    const cache = await this.modelCache();
+    const stale = cache.keys().filter((url) => !this.keeps(url, all));
+    await Promise.all(stale.map((url) => cache.delete(url)));
+    if (all) {
+      cache.reset();
+    }
+  }
+
+  private keeps(url: string, all: boolean): boolean {
+    if (all) {
+      return false;
+    }
+    const src = this.models[this.index()]?.src;
+    return !!src && (url === src || url.includes(src));
+  }
+
+  private modelCache(): Promise<ModelCache> {
+    this.loaderApi ??= import('@google/model-viewer').then(async () => {
+      const mod = await import(
+        '@google/model-viewer/lib/three-components/CachingGLTFLoader.js'
+      );
+      mod.CachingGLTFLoader[mod.$evictionPolicy].evictionThreshold = 0;
+      return {
+        keys: () => [...mod.CachingGLTFLoader.cache.keys()],
+        delete: (url: string) => mod.CachingGLTFLoader.delete(url),
+        reset: () => mod.CachingGLTFLoader[mod.$evictionPolicy].reset(),
+      };
+    });
+    return this.loaderApi;
   }
 }
+
+type ModelCache = {
+  keys: () => string[];
+  delete: (url: string) => Promise<void>;
+  reset: () => void;
+};

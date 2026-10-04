@@ -104,6 +104,16 @@
   height: min(42vh, 22rem);
 }
 
+.p3d__hold {
+  width: 100%;
+  height: min(24vh, 11.5rem);
+}
+
+.p3d__hold--single {
+  max-width: 28rem;
+  height: min(42vh, 22rem);
+}
+
 .p3d__pick {
   display: flex;
   flex-wrap: wrap;
