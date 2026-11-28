@@ -172,3 +172,75 @@
     clip-path: none;
   }
 }
+
+/* ───────── Rediseño 2026 (estilo futurista Google/Claude) ───────── */
+.why-us {
+  font-family: var(--font-sans);
+}
+
+.why-us__title {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  font-size: clamp(2rem, 4.6vw, 3.4rem);
+}
+
+.why-us__accent {
+  font-family: var(--tc-font-serif);
+  font-style: italic;
+  font-weight: 400;
+  padding-right: 0.06em;
+  background: var(--tc-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.why-us__body {
+  color: var(--color-tc-muted);
+}
+
+.why-us__card {
+  border-radius: 1.5rem;
+  border: 1px solid var(--tc-card-line);
+  background: var(--tc-card-glass);
+  backdrop-filter: blur(10px);
+  padding: 1.4rem 1.5rem;
+}
+
+.why-us__card:hover {
+  border-color: rgb(123 97 255 / 0.35);
+  box-shadow: 0 18px 50px -24px rgb(123 97 255 / 0.45);
+}
+
+.why-us__card::before {
+  display: none;
+}
+
+.why-us__card-icon {
+  border: 1px solid var(--tc-line);
+  border-radius: 0.8rem;
+  background: var(--tc-chip);
+}
+
+.why-us__card-title {
+  font-family: var(--font-sans);
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  text-transform: none;
+}
+
+.why-us__card-body {
+  color: var(--color-tc-muted);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.why-us__body .why-us__accent {
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-weight: 500;
+  padding-right: 0;
+}

@@ -17,7 +17,7 @@
 /* Tokens semánticos: claro por defecto */
 :root {
   /* Altura de la barra fija (contenido); el padding de `.presentation` evita solapamiento */
-  --header-bar-height: 4.25rem;
+  --header-bar-height: 5rem;
   --color-tc-bg: #fafafa;
   --color-tc-text: #0a0a0a;
   --color-tc-muted: #5c5c66;

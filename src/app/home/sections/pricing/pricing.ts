@@ -12,6 +12,7 @@ import {
   signal,
   viewChild,
   Injector,
+  untracked,
 } from '@angular/core';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { whatsappHref } from '../../../contact/whatsapp';
@@ -203,11 +204,19 @@ export class PricingSectionComponent {
 
     afterNextRender(() => {
       queueMicrotask(() => this.setupObserver(0));
+      // Solo reacciona a cambios de idioma, no a la primera ejecución.
+      let firstLangRun = true;
       this.langEffectRef = effect(() => {
         this.activeLang.code();
-        this.playStarted = false;
-        this.visible.set(false);
-        this.ngZone.run(() => queueMicrotask(() => this.setupObserver(0)));
+        if (firstLangRun) {
+          firstLangRun = false;
+          return;
+        }
+        untracked(() => {
+          this.playStarted = false;
+          this.visible.set(false);
+          this.ngZone.run(() => queueMicrotask(() => this.setupObserver(0)));
+        });
       }, { injector: this.injector });
     });
   }

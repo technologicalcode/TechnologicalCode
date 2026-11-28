@@ -187,3 +187,58 @@
     transform: none;
   }
 }
+
+/* ───────── Rediseño 2026 (estilo futurista Google/Claude) ───────── */
+.manifesto {
+  font-family: var(--font-sans);
+}
+
+.manifesto__title {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  font-size: clamp(1.9rem, 4.4vw, 3.2rem);
+}
+
+.manifesto__accent {
+  font-family: var(--tc-font-serif);
+  font-style: italic;
+  font-weight: 400;
+  padding-right: 0.06em;
+  background: var(--tc-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.manifesto__media-inner {
+  border-radius: 1.5rem;
+  border: 1px solid var(--tc-card-line);
+  box-shadow: 0 30px 80px -40px rgb(0 209 255 / 0.55);
+}
+
+.manifesto__cta {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.75rem 1.3rem;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #fff;
+  background: var(--tc-grad-btn);
+  box-shadow: 0 10px 30px -12px rgb(123 97 255 / 0.7);
+}
+
+.manifesto__body {
+  color: var(--color-tc-muted);
+}
+
+.manifesto__body .manifesto__accent {
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-weight: 500;
+  padding-right: 0;
+}

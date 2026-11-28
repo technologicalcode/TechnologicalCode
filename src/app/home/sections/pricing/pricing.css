@@ -232,3 +232,99 @@
     width: 38%;
   }
 }
+
+/* ───────── Rediseño 2026 (estilo futurista Google/Claude) ───────── */
+.pricing {
+  font-family: var(--font-sans);
+}
+
+.pricing__title {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  font-size: clamp(2rem, 4.6vw, 3.4rem);
+}
+
+.pricing__lead {
+  color: var(--color-tc-muted);
+}
+
+.pricing__tab {
+  border: 1px solid var(--tc-line);
+  border-radius: 999px;
+  background: var(--tc-chip);
+  color: var(--color-tc-text);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 0.85rem;
+}
+
+.pricing__tab--on {
+  border-color: transparent;
+  color: var(--color-tc-bg);
+  background: var(--color-tc-text);
+}
+
+.pricing__card {
+  border-radius: 1.5rem;
+  border: 1px solid var(--tc-card-line);
+  background: var(--tc-card-glass);
+  backdrop-filter: blur(10px);
+  padding: 1.2rem 1.3rem 1.3rem;
+}
+
+.pricing__card::before {
+  display: none;
+}
+
+.pricing__card--featured {
+  border-color: transparent;
+  background:
+    linear-gradient(var(--tc-elev), var(--tc-elev)) padding-box,
+    linear-gradient(135deg, var(--tc-a1), var(--tc-a2), var(--tc-a3)) border-box;
+  border: 1px solid transparent;
+  box-shadow: 0 24px 60px -30px rgb(123 97 255 / 0.6);
+}
+
+.pricing__badge {
+  letter-spacing: 0.02em;
+  text-transform: none;
+  font-weight: 500;
+  color: #fff;
+  background: var(--tc-grad-btn);
+}
+
+.pricing__amount {
+  font-family: 'Space Grotesk', var(--font-sans);
+  letter-spacing: -0.03em;
+}
+
+.pricing__cta {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.75rem 1.3rem;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #fff;
+  background: var(--tc-grad-btn);
+  box-shadow: 0 10px 30px -12px rgb(123 97 255 / 0.7);
+}
+
+.pricing__card:not(.pricing__card--featured) .pricing__cta {
+  background: var(--tc-chip);
+  color: var(--color-tc-text);
+  border: 1px solid var(--tc-line);
+  box-shadow: none;
+}
+
+@media (min-width: 1100px) {
+  .pricing__grid:not(.pricing__grid--solo) {
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  }
+}

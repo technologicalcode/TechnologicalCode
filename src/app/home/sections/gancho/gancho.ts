@@ -12,6 +12,7 @@ import {
   PLATFORM_ID,
   viewChild,
   Injector,
+  untracked,
 } from '@angular/core';
 import { ActiveLanguage } from '../../../locale/active-language';
 import { sectionIntersectsHeaderZone } from '../../../layout/header-zone-geometry';
@@ -64,9 +65,17 @@ export class GanchoSectionComponent {
 
     afterNextRender(() => {
       queueMicrotask(() => this.setupGanchoHeaderZoneObserver(0));
+      // Solo reacciona a cambios de idioma, no a la primera ejecución.
+      let firstLangRun = true;
       this.langEffectRef = effect(() => {
         this.activeLang.code();
-        this.ngZone.run(() => queueMicrotask(() => this.setupGanchoHeaderZoneObserver(0)));
+        if (firstLangRun) {
+          firstLangRun = false;
+          return;
+        }
+        untracked(() => {
+          this.ngZone.run(() => queueMicrotask(() => this.setupGanchoHeaderZoneObserver(0)));
+        });
       }, { injector: this.injector });
     });
   }

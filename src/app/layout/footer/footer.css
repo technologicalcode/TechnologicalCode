@@ -182,3 +182,21 @@
   text-transform: uppercase;
   color: var(--color-tc-footer-text);
 }
+
+
+/* ───────── Rediseño 2026 ───────── */
+.footer {
+  font-family: var(--font-sans);
+  border-top: 1px solid var(--tc-line);
+}
+
+.footer__heading {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--color-tc-muted);
+}
+
+.footer__link:hover {
+  color: var(--color-tc-text);
+}

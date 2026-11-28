@@ -13,6 +13,7 @@ import {
   signal,
   viewChild,
   Injector,
+  untracked,
 } from '@angular/core';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { ActiveLanguage } from '../../../locale/active-language';
@@ -111,25 +112,35 @@ export class PortfolioSectionComponent {
         this.setupSectionEntryObserver(0);
         this.setupPortfolioHeaderZoneObserver(0);
       });
+      // Solo reacciona a cambios de idioma, no a la primera ejecución.
+      let firstLangRun = true;
       this.langEffectRef = effect(() => {
         this.activeLang.code();
-        this.cancelTypingAnimation();
-        this.motion.release('portfolio');
-        this.playStarted = false;
-        this.resetVisualState();
-        this.ngZone.run(() =>
-          queueMicrotask(() => {
-            this.setupSectionEntryObserver(0);
-            this.setupPortfolioHeaderZoneObserver(0);
-          }),
-        );
+        if (firstLangRun) {
+          firstLangRun = false;
+          return;
+        }
+        untracked(() => {
+          this.cancelTypingAnimation();
+          this.motion.release('portfolio');
+          this.playStarted = false;
+          this.resetVisualState();
+          this.ngZone.run(() =>
+            queueMicrotask(() => {
+              this.setupSectionEntryObserver(0);
+              this.setupPortfolioHeaderZoneObserver(0);
+            }),
+          );
+        });
       }, { injector: this.injector });
 
       effect(() => {
         const owner = this.motion.owner();
-        if (this.playStarted && owner !== 'portfolio' && this.typingProgress() < 1) {
-          this.finishTypingNow();
-        }
+        untracked(() => {
+          if (this.playStarted && owner !== 'portfolio' && this.typingProgress() < 1) {
+            this.finishTypingNow();
+          }
+        });
       }, { injector: this.injector });
     });
   }

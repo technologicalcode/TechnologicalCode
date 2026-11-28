@@ -290,3 +290,20 @@
     margin-top: 2rem;
   }
 }
+
+.hero__send {
+  margin-left: auto;
+}
+
+@media (max-width: 599px) {
+  .hero__prompt {
+    margin-top: 1.75rem;
+  }
+  .hero__chips {
+    gap: 0.45rem;
+  }
+  .hero__chip {
+    padding: 0.4rem 0.75rem;
+    font-size: 0.78rem;
+  }
+}
