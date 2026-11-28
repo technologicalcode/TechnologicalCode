@@ -11,6 +11,7 @@ import {
   PLATFORM_ID,
   signal,
   viewChild,
+  Injector,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -35,6 +36,7 @@ type HomeProject = {
   styleUrl: './home-projects.css',
 })
 export class HomeProjectsSectionComponent {
+  private readonly injector = inject(Injector);
   protected readonly activeLang = inject(ActiveLanguage);
   private readonly doc = inject(DOCUMENT);
   private readonly destroyRef = inject(DestroyRef);
@@ -95,7 +97,7 @@ export class HomeProjectsSectionComponent {
         this.playStarted = false;
         this.visible.set(false);
         this.ngZone.run(() => queueMicrotask(() => this.setupObserver(0)));
-      });
+      }, { injector: this.injector });
     });
   }
 

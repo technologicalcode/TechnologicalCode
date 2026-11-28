@@ -4,7 +4,16 @@
     "theme": {
       "light": "Cambiar a tema claro",
       "dark": "Cambiar a tema oscuro"
-    }
+    },
+    "nav": {
+      "aria": "Secciones",
+      "services": "Servicios",
+      "modelado3d": "3D",
+      "projects": "Proyectos",
+      "pricing": "Precios",
+      "contact": "Contacto"
+    },
+    "cta": "Cotizar"
   },
   "hero": {
     "title": {
@@ -13,6 +22,39 @@
     "lead": "Webs, automatizaciones, sistemas internos y chips NFC que venden, ahorran tiempo y crecen contigo. Sin jerga: resultado que se nota en el negocio.",
     "cta": {
       "primary": "COTIZA TU PROYECTO"
+    },
+    "badge": {
+      "tag": "IA",
+      "text": "Construimos con IA y desarrolladores reales"
+    },
+    "prompt": {
+      "label": "Describe tu proyecto",
+      "placeholder": "Cuéntanos qué quieres construir…",
+      "send": "Enviar por WhatsApp",
+      "hint": "Te respondemos por WhatsApp con alcance y precio.",
+      "prefix": "Hola, quiero cotizar este proyecto: "
+    },
+    "chips": {
+      "aria": "Ideas para empezar",
+      "a": "Una landing para mi negocio",
+      "b": "Automatizar mis pedidos",
+      "c": "Un sistema interno a medida",
+      "d": "Conectar pagos y Sheets"
+    },
+    "stats": {
+      "aria": "Datos rápidos",
+      "a": {
+        "value": "Días",
+        "label": "no meses"
+      },
+      "b": {
+        "value": "S/400",
+        "label": "webs desde"
+      },
+      "c": {
+        "value": "WhatsApp",
+        "label": "trato directo"
+      }
     }
   },
   "keyCompetencies": {
@@ -62,6 +104,9 @@
         "title": "Modelado 3D",
         "body": "Productos en 3D para girarlos en la web y verlos en realidad aumentada.\n\nMenús, ropa y lo que venda tu negocio: se cotiza a tu medida."
       }
+    },
+    "flow": {
+      "a": "Pedido web"
     }
   },
   "portfolio": {

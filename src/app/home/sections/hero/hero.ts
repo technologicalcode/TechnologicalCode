@@ -11,8 +11,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { TranslatePipe } from '@ngx-translate/core';
-import { BrandMarkComponent } from '../../../layout/brand-mark/brand-mark';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { whatsappHref } from '../../../contact/whatsapp';
 import { IntroState } from '../../intro/intro-state';
 import { MotionSync } from '../../motion-sync';
@@ -23,13 +22,18 @@ type Phase = 'typing' | 'pause' | 'deleting';
 
 @Component({
   selector: 'app-hero-section',
-  imports: [TranslatePipe, BrandMarkComponent],
+  imports: [TranslatePipe],
   templateUrl: './hero.html',
   styleUrl: './hero.css',
 })
 export class HeroSectionComponent {
   protected readonly activeLang = inject(ActiveLanguage);
-  protected readonly quoteHref = whatsappHref();
+  private readonly translate = inject(TranslateService);
+
+  /** Texto de la caja tipo chat del hero; al enviarlo abre WhatsApp con el mensaje. */
+  protected readonly prompt = signal('');
+  protected readonly chipKeys = ['a', 'b', 'c', 'd'] as const;
+  protected readonly statKeys = ['a', 'b', 'c'] as const;
 
   /** El hero entra escalonado justo cuando la cortina de la intro se funde. */
   protected readonly introDone = inject(IntroState).finished;
@@ -104,6 +108,32 @@ export class HeroSectionComponent {
       this.heroIo?.disconnect();
       this.motion.release('hero');
     });
+  }
+
+  protected onPromptInput(event: Event): void {
+    this.prompt.set((event.target as HTMLTextAreaElement).value);
+  }
+
+  protected onPromptEnter(event: Event): void {
+    const e = event as KeyboardEvent;
+    if (e.shiftKey || e.isComposing) {
+      return;
+    }
+    this.sendPrompt(e);
+  }
+
+  protected useChip(key: string): void {
+    this.prompt.set(this.translate.instant(key));
+    this.doc.getElementById('hero-prompt')?.focus();
+  }
+
+  protected sendPrompt(event: Event): void {
+    event.preventDefault();
+    const text = this.prompt().trim();
+    const message = text
+      ? `${this.translate.instant('hero.prompt.prefix')}${text}`
+      : undefined;
+    this.doc.defaultView?.open(whatsappHref(message), '_blank', 'noopener');
   }
 
   private observeHero(): void {

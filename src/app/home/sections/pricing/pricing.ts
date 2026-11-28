@@ -11,6 +11,7 @@ import {
   PLATFORM_ID,
   signal,
   viewChild,
+  Injector,
 } from '@angular/core';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { whatsappHref } from '../../../contact/whatsapp';
@@ -39,6 +40,7 @@ type PricingPlan = {
   styleUrl: './pricing.css',
 })
 export class PricingSectionComponent {
+  private readonly injector = inject(Injector);
   protected readonly activeLang = inject(ActiveLanguage);
   private readonly translate = inject(TranslateService);
   private readonly doc = inject(DOCUMENT);
@@ -206,7 +208,7 @@ export class PricingSectionComponent {
         this.playStarted = false;
         this.visible.set(false);
         this.ngZone.run(() => queueMicrotask(() => this.setupObserver(0)));
-      });
+      }, { injector: this.injector });
     });
   }
 

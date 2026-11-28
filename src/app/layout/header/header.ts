@@ -17,6 +17,7 @@ import { HeaderZoneService } from '../header-zone.service';
 import { HomeFlow } from '../../home/home-flow';
 import { IntroState } from '../../home/intro/intro-state';
 import { ThemeService } from '../../theme/theme.service';
+import { whatsappHref } from '../../contact/whatsapp';
 
 /** Píxeles de scroll antes de activar el fondo tipo cristal (estilo barra iOS). */
 const HEADER_GLASS_SCROLL_PX = 10;
@@ -34,6 +35,7 @@ export class HeaderComponent {
   private readonly destroyRef = inject(DestroyRef);
 
   protected readonly theme = inject(ThemeService);
+  protected readonly quoteHref = whatsappHref();
   protected readonly headerZone = inject(HeaderZoneService);
   /** El nombre “TechCode” aterriza aquí cuando la intro se funde. */
   protected readonly introDone = inject(IntroState).finished;

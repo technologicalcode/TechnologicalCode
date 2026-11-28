@@ -24,6 +24,14 @@
       <app-brand-mark #brand class="header__name" [hoverSelf]="false" aria-hidden="true" />
     </a>
 
+    <nav class="header__nav" [attr.aria-label]="'header.nav.aria' | translate">
+      <a class="header__link" href="#services">{{ 'header.nav.services' | translate }}</a>
+      <a class="header__link" href="#modelado-3d">{{ 'header.nav.modelado3d' | translate }}</a>
+      <a class="header__link" href="#projects">{{ 'header.nav.projects' | translate }}</a>
+      <a class="header__link" href="#pricing">{{ 'header.nav.pricing' | translate }}</a>
+      <a class="header__link" href="#contact">{{ 'header.nav.contact' | translate }}</a>
+    </nav>
+
     <div class="header__actions">
       <button
         type="button"
@@ -36,6 +44,9 @@
           theme.theme() === 'dark' ? 'light_mode' : 'dark_mode'
         }}</span>
       </button>
+      <a class="tc-btn tc-btn--solid header__cta" [href]="quoteHref" target="_blank" rel="noopener noreferrer"
+        >{{ 'header.cta' | translate }} <span aria-hidden="true">→</span></a
+      >
     </div>
   </div>
 </header>

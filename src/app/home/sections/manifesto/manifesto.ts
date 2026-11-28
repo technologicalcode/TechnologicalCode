@@ -12,6 +12,7 @@ import {
   PLATFORM_ID,
   signal,
   viewChild,
+  Injector,
 } from '@angular/core';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { whatsappHref } from '../../../contact/whatsapp';
@@ -43,6 +44,7 @@ type TitlePart = { text: string; accent?: boolean | string };
   styleUrl: './manifesto.css',
 })
 export class ManifestoSectionComponent {
+  private readonly injector = inject(Injector);
   private readonly translate = inject(TranslateService);
   protected readonly activeLang = inject(ActiveLanguage);
   protected readonly quoteHref = whatsappHref();
@@ -102,14 +104,14 @@ export class ManifestoSectionComponent {
         this.playStarted = false;
         this.resetVisualState();
         this.ngZone.run(() => queueMicrotask(() => this.setupSectionEntryObserver(0)));
-      });
+      }, { injector: this.injector });
 
       effect(() => {
         const owner = this.motion.owner();
         if (this.playStarted && owner !== 'manifesto' && this.typingProgress() < 1) {
           this.finishTypingNow();
         }
-      });
+      }, { injector: this.injector });
     });
   }
 

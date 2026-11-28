@@ -4,7 +4,16 @@
     "theme": {
       "light": "Switch to light theme",
       "dark": "Switch to dark theme"
-    }
+    },
+    "nav": {
+      "aria": "Sections",
+      "services": "Services",
+      "modelado3d": "3D",
+      "projects": "Projects",
+      "pricing": "Pricing",
+      "contact": "Contact"
+    },
+    "cta": "Get a quote"
   },
   "hero": {
     "title": {
@@ -13,6 +22,39 @@
     "lead": "Websites, automation, internal systems, and NFC chips that sell, save time, and grow with you. No fluff — results you can measure.",
     "cta": {
       "primary": "GET A QUOTE"
+    },
+    "badge": {
+      "tag": "AI",
+      "text": "Built with AI and real developers"
+    },
+    "prompt": {
+      "label": "Describe your project",
+      "placeholder": "Tell us what you want to build…",
+      "send": "Send via WhatsApp",
+      "hint": "We reply on WhatsApp with scope and price.",
+      "prefix": "Hi, I want a quote for this project: "
+    },
+    "chips": {
+      "aria": "Ideas to get started",
+      "a": "A landing page for my business",
+      "b": "Automate my orders",
+      "c": "A custom internal system",
+      "d": "Connect payments and Sheets"
+    },
+    "stats": {
+      "aria": "Quick facts",
+      "a": {
+        "value": "Days",
+        "label": "not months"
+      },
+      "b": {
+        "value": "S/400",
+        "label": "websites from"
+      },
+      "c": {
+        "value": "WhatsApp",
+        "label": "direct contact"
+      }
     }
   },
   "keyCompetencies": {
@@ -62,6 +104,9 @@
         "title": "3D modeling",
         "body": "Products in 3D to spin on the web and view in augmented reality.\n\nMenus, clothing, and whatever you sell — quoted to fit."
       }
+    },
+    "flow": {
+      "a": "Web order"
     }
   },
   "portfolio": {

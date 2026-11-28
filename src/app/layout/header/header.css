@@ -48,19 +48,63 @@
 }
 
 .header__inner {
-  margin-inline: auto;
+  margin: 0.9rem auto 0;
   display: flex;
-  max-width: 72rem;
+  width: calc(100% - 1.5rem);
+  max-width: 68rem;
+  box-sizing: border-box;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 1rem 1.25rem;
+  padding: 0.45rem 0.5rem 0.45rem 1rem;
+  border: 1px solid var(--tc-line);
+  border-radius: 999px;
+  background: var(--tc-glass);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  transition: box-shadow 0.4s ease;
 }
 
-@media (min-width: 768px) {
-  .header__inner {
-    padding: 1rem 1.5rem;
+.header--glass .header__inner {
+  box-shadow: 0 10px 40px -18px rgb(10 10 20 / 0.35);
+}
+
+.header__nav {
+  display: none;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+@media (min-width: 900px) {
+  .header__nav {
+    display: flex;
   }
+}
+
+.header__link {
+  padding: 0.45rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  color: var(--color-tc-muted);
+  text-decoration: none;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.header__link:hover {
+  color: var(--color-tc-text);
+  background: var(--tc-chip);
+}
+
+.header__link:focus-visible {
+  outline: 2px solid var(--tc-a2);
+  outline-offset: 2px;
+}
+
+.header__cta {
+  padding: 0.62rem 1.05rem;
+  font-size: 0.85rem;
 }
 
 .header__brand {
@@ -74,15 +118,16 @@
 
 .header__logo {
   flex-shrink: 0;
-  height: 2rem;
+  height: 1.75rem;
   width: auto;
   object-fit: contain;
 }
 
 .header__name {
-  font-size: 0.72rem;
+  font-family: 'Space Grotesk', var(--font-sans);
+  font-size: 0.95rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: -0.01em;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
   font-feature-settings: 'tnum';
@@ -99,8 +144,8 @@
 
 @media (min-width: 900px) {
   .header__name {
-    font-size: 0.78rem;
-    letter-spacing: 0.07em;
+    font-size: 0.95rem;
+    letter-spacing: -0.01em;
     max-width: none;
     overflow: visible;
     text-overflow: clip;
@@ -128,10 +173,10 @@
   width: 2.25rem;
   height: 2.25rem;
   padding: 0;
-  border: 1px solid var(--color-tc-lang-border);
+  border: 1px solid transparent;
   border-radius: 9999px;
-  color: var(--color-tc-link);
-  background: var(--color-tc-lang-bg);
+  color: var(--color-tc-muted);
+  background: transparent;
   cursor: pointer;
   transition:
     color 0.2s ease,

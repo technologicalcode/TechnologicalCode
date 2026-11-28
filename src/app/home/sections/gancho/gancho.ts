@@ -11,6 +11,7 @@ import {
   NgZone,
   PLATFORM_ID,
   viewChild,
+  Injector,
 } from '@angular/core';
 import { ActiveLanguage } from '../../../locale/active-language';
 import { sectionIntersectsHeaderZone } from '../../../layout/header-zone-geometry';
@@ -30,6 +31,7 @@ type HookTextPart = { text: string; accent?: boolean | string };
   styleUrl: './gancho.css',
 })
 export class GanchoSectionComponent {
+  private readonly injector = inject(Injector);
   private readonly translate = inject(TranslateService);
   protected readonly activeLang = inject(ActiveLanguage);
   private readonly headerZone = inject(HeaderZoneService);
@@ -65,7 +67,7 @@ export class GanchoSectionComponent {
       this.langEffectRef = effect(() => {
         this.activeLang.code();
         this.ngZone.run(() => queueMicrotask(() => this.setupGanchoHeaderZoneObserver(0)));
-      });
+      }, { injector: this.injector });
     });
   }
 

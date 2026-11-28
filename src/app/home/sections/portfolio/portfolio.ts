@@ -12,6 +12,7 @@ import {
   PLATFORM_ID,
   signal,
   viewChild,
+  Injector,
 } from '@angular/core';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { ActiveLanguage } from '../../../locale/active-language';
@@ -34,6 +35,7 @@ type LeftBodyPart = { text: string; accent?: boolean | string };
   styleUrl: './portfolio.css',
 })
 export class PortfolioSectionComponent {
+  private readonly injector = inject(Injector);
   private readonly translate = inject(TranslateService);
   protected readonly activeLang = inject(ActiveLanguage);
   private readonly doc = inject(DOCUMENT);
@@ -121,14 +123,14 @@ export class PortfolioSectionComponent {
             this.setupPortfolioHeaderZoneObserver(0);
           }),
         );
-      });
+      }, { injector: this.injector });
 
       effect(() => {
         const owner = this.motion.owner();
         if (this.playStarted && owner !== 'portfolio' && this.typingProgress() < 1) {
           this.finishTypingNow();
         }
-      });
+      }, { injector: this.injector });
     });
   }
 

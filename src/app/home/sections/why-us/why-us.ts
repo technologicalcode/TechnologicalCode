@@ -12,6 +12,7 @@ import {
   PLATFORM_ID,
   signal,
   viewChild,
+  Injector,
 } from '@angular/core';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { ActiveLanguage } from '../../../locale/active-language';
@@ -47,6 +48,7 @@ const FALLBACK_BODY: TextPart[] = [
   styleUrl: './why-us.css',
 })
 export class WhyUsSectionComponent {
+  private readonly injector = inject(Injector);
   private readonly translate = inject(TranslateService);
   protected readonly activeLang = inject(ActiveLanguage);
   private readonly doc = inject(DOCUMENT);
@@ -88,7 +90,7 @@ export class WhyUsSectionComponent {
         this.playStarted = false;
         this.visible.set(false);
         this.ngZone.run(() => queueMicrotask(() => this.setupSectionEntryObserver(0)));
-      });
+      }, { injector: this.injector });
     });
   }
 
