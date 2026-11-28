@@ -19,7 +19,7 @@
     "title": {
       "prefix": "Software que"
     },
-    "lead": "Webs, automatizaciones, sistemas internos y chips NFC que venden, ahorran tiempo y crecen contigo. Sin jerga: resultado que se nota en el negocio.",
+    "lead": "Webs, automatizaciones, sistemas internos e integraciones que venden, ahorran tiempo y crecen contigo. Sin jerga: resultado que se nota en el negocio.",
     "cta": {
       "primary": "COTIZA TU PROYECTO"
     },
@@ -95,10 +95,6 @@
       "internal": {
         "title": "Sistemas internos",
         "body": "Herramientas hechas a tu forma de trabajar, no al revés.\n\nOrdena datos, acelera procesos y decide con información que sí puedes usar."
-      },
-      "nfc": {
-        "title": "Chips NFC",
-        "body": "Un toque y el cliente va al menú, a las reseñas, a WhatsApp o a tu web.\n\nPara restaurantes, locales y eventos: sin app, sin filas y sin QR gastado."
       },
       "modelado3d": {
         "title": "Modelado 3D",
@@ -270,15 +266,13 @@
       "web": "Páginas web",
       "automation": "Automatización",
       "internal": "Sistemas internos",
-      "nfc": "Chips NFC",
       "modelado3d": "Modelado 3D"
     },
     "notes": {
       "web": "En landing básica y elaborada, los primeros 2 meses incluyen cambios básicos gratis. Un rediseño grande se cotiza aparte.",
       "automation": "El precio sale después de ver el flujo. Escribimos y armamos el alcance juntos.",
       "internal": "Un sistema con datos reales no es “una web más”: backups y seguridad van en la conversación.",
-      "nfc": "El precio base es por chip. Panel de gestión y volumen se definen al cotizar.",
-      "modelado3d": "Cada pieza se cotiza según cantidad, estilo y si va en web, NFC o realidad aumentada."
+      "modelado3d": "Cada pieza se cotiza según cantidad, estilo y si va en la web o en realidad aumentada."
     },
     "web": {
       "basic": {
@@ -351,20 +345,6 @@
           "a": "Una función o varios módulos",
           "b": "Datos reales: backups y seguridad incluidos en el diseño",
           "c": "Sin cifra pública: se cotiza en la llamada"
-        }
-      }
-    },
-    "nfc": {
-      "card": {
-        "name": "Chips NFC",
-        "amount": "S/25 por chip",
-        "meta": "Kit básico: un chip, un destino fijo",
-        "wa": "Hola, quiero cotizar chips NFC.",
-        "body": "Un toque y el cliente va al menú, a reseñas o a WhatsApp.",
-        "items": {
-          "a": "Sin app y sin QR gastado",
-          "b": "Chips extra del mismo negocio se cotizan por volumen",
-          "c": "Panel para cambiar el destino: lo vemos en la conversación"
         }
       }
     },

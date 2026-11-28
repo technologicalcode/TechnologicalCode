@@ -19,7 +19,7 @@
     "title": {
       "prefix": "Software that"
     },
-    "lead": "Websites, automation, internal systems, and NFC chips that sell, save time, and grow with you. No fluff — results you can measure.",
+    "lead": "Websites, automation, internal systems, and integrations that sell, save time, and grow with you. No fluff — results you can measure.",
     "cta": {
       "primary": "GET A QUOTE"
     },
@@ -95,10 +95,6 @@
       "internal": {
         "title": "Internal systems",
         "body": "Tools that fit how you work — not the other way around.\n\nOrganize data, speed up processes, and decide with information you can use."
-      },
-      "nfc": {
-        "title": "NFC chips",
-        "body": "One tap and the customer lands on your menu, reviews, WhatsApp, or site.\n\nFor restaurants, shops, and events — no app, no line, no worn-out QR."
       },
       "modelado3d": {
         "title": "3D modeling",
@@ -270,15 +266,13 @@
       "web": "Websites",
       "automation": "Automation",
       "internal": "Internal systems",
-      "nfc": "NFC chips",
       "modelado3d": "3D modeling"
     },
     "notes": {
       "web": "On basic and full landings, the first 2 months include free basic edits. A full redesign is quoted separately.",
       "automation": "The price comes after we see the flow. Message us and we’ll scope it together.",
       "internal": "A system with real data isn’t “just another site”: backups and security are part of the talk.",
-      "nfc": "The public price is per chip. A management panel and volume pricing are quoted live.",
-      "modelado3d": "Each piece is quoted from count, style, and whether it lives on web, NFC, or augmented reality."
+      "modelado3d": "Each piece is quoted from count, style, and whether it lives on the web or in augmented reality."
     },
     "web": {
       "basic": {
@@ -351,20 +345,6 @@
           "a": "One job or several modules",
           "b": "Real data: backups and security are part of the design",
           "c": "No public figure — quoted on the call"
-        }
-      }
-    },
-    "nfc": {
-      "card": {
-        "name": "NFC chips",
-        "amount": "S/25 per chip",
-        "meta": "Basic kit: one chip, one fixed destination",
-        "wa": "Hi, I want a quote for NFC chips.",
-        "body": "One tap and the guest hits the menu, reviews, or WhatsApp.",
-        "items": {
-          "a": "No app, no worn-out QR",
-          "b": "Extra chips for the same business are quoted by volume",
-          "c": "A panel to change the destination is scoped on the call"
         }
       }
     },

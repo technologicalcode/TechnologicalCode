@@ -19,7 +19,7 @@ import { whatsappHref } from '../../../contact/whatsapp';
 import { ActiveLanguage } from '../../../locale/active-language';
 import { isSectionEnteringViewport, SCROLL_REVEAL_IO } from '../../scroll-reveal';
 
-export type PricingTabId = 'web' | 'automation' | 'internal' | 'nfc' | 'modelado3d';
+export type PricingTabId = 'web' | 'automation' | 'internal' | 'modelado3d';
 
 type PricingPlan = {
   id: string;
@@ -61,7 +61,6 @@ export class PricingSectionComponent {
     { id: 'web', labelKey: 'homePricing.tabs.web' },
     { id: 'automation', labelKey: 'homePricing.tabs.automation' },
     { id: 'internal', labelKey: 'homePricing.tabs.internal' },
-    { id: 'nfc', labelKey: 'homePricing.tabs.nfc' },
     { id: 'modelado3d', labelKey: 'homePricing.tabs.modelado3d' },
   ];
 
@@ -157,23 +156,6 @@ export class PricingSectionComponent {
           'homePricing.internal.card.items.a',
           'homePricing.internal.card.items.b',
           'homePricing.internal.card.items.c',
-        ],
-      },
-    ],
-    nfc: [
-      {
-        id: 'chip',
-        featured: true,
-        customQuote: false,
-        nameKey: 'homePricing.nfc.card.name',
-        amountKey: 'homePricing.nfc.card.amount',
-        bodyKey: 'homePricing.nfc.card.body',
-        waKey: 'homePricing.nfc.card.wa',
-        metaKey: 'homePricing.nfc.card.meta',
-        itemKeys: [
-          'homePricing.nfc.card.items.a',
-          'homePricing.nfc.card.items.b',
-          'homePricing.nfc.card.items.c',
         ],
       },
     ],

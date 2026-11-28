@@ -200,6 +200,10 @@
   .kc__card:first-child {
     grid-column: span 4;
   }
+  .kc__card:nth-child(3),
+  .kc__card:nth-child(4) {
+    grid-column: span 3;
+  }
 }
 
 .kc__card {
