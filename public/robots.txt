@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /projects/
+
+Sitemap: https://www.technologicalcode.com/sitemap.xml
